@@ -449,7 +449,7 @@ module.exports = [
       "type": "select",
       "messageKey": "ShowSecondsOnTapCount",
       "label": "Reveal on:",
-      "defaultValue": "0",
+      "defaultValue": "1",
       "options": flick_count_options
     },
     {
@@ -463,7 +463,7 @@ module.exports = [
       "type": "select",
       "messageKey": "ShowOnTapDuration",
       "label": "Reveal duration",
-      "defaultValue": "10",
+      "defaultValue": "Infinite",
       "options": [
         { "label": "Infinite", "value": "Infinite" },
         { "label": "5 seconds", "value": "5" },
@@ -477,7 +477,7 @@ module.exports = [
       "type": "toggle",
       "messageKey": "SecondsStartActive",
       "label": "Starts revealed",
-      "defaultValue": false
+      "defaultValue": true
     },
     {
       "type": "toggle",

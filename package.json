@@ -47,8 +47,6 @@
       "Language",
       "ShowOnTapDuration",
       "ShowSecondsOnTapCount",
-      "HideSecondsOnTapCount",
-      "SecondsStartActive",
       "HideSecondsOnLowBattery",
       "BatteryStyle",
       "BtIconEnabled",
@@ -102,7 +100,9 @@
       "ColorIconPhoneLowBattery",
       "ColorIconPhoneCharging",
       "PinPopupLarge",
-      "SecondsBarPlaceholder"
+      "SecondsBarPlaceholder",
+      "HideSecondsOnTapCount",
+      "SecondsStartActive"
     ],
     "resources": {
       "media": [
