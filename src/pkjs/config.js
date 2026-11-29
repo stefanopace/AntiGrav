@@ -38,7 +38,7 @@ module.exports = [
   {
     "type": "tabs",
     "id": "settings-tabs",
-    "defaultValue": "time-date",
+    "defaultValue": "style",
     "options": [
       { "label": "Style", "value": "style" },
       { "label": "Date & Time", "value": "time-date" },
