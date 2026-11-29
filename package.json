@@ -31,6 +31,8 @@
       "LeftBarSource",
       "RightBarSource",
       "StatusBoxSource",
+      "StatusBoxBluetoothIcon",
+      "StatusBoxQuietTimeIcon",
       "HideSecondsOnQuietTime",
       "HoursLeadingZero",
       "MinutesLeadingZero",
@@ -109,6 +111,18 @@
           "type": "bitmap",
           "name": "CLOCK_DIGIT_SQUARE_9",
           "file": "images/clock_square/57.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_BT_DISCONNECTED",
+          "file": "images/icons/bt_disconnected.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_QUIET_TIME_ACTIVE",
+          "file": "images/icons/quiet_time_active.png",
           "memoryFormat": "1BitPalette"
         },
         {

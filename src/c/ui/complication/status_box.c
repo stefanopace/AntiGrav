@@ -1,7 +1,9 @@
 #include <pebble.h>
 
 #include "../../models/battery.h"
+#include "../../models/bluetooth.h"
 #include "../../models/phone_battery.h"
+#include "../../models/quiet_time.h"
 #include "../../models/seconds.h"
 #include "../../models/steps.h"
 #include "../../settings.h"
@@ -25,22 +27,38 @@ static const SegmentOffset s_segments[STATUS_BOX_SEGMENTS] = {
 };
 
 static Layer *s_layer;
+static GBitmap *s_bt_icon;
+static GBitmap *s_quiet_icon;
 static BarSource s_source;
 static int s_value;
 static int s_scale;
 static bool s_available;
+static bool s_bluetooth_icon_enabled;
+static bool s_quiet_icon_enabled;
+static bool s_bluetooth_connected;
+static bool s_quiet_time_active;
 static int s_subscription = -1;
+static int s_bluetooth_subscription = -1;
+static int s_quiet_subscription = -1;
 
 static GRect status_box_frame(void);
 static void status_box_update(Layer *layer, GContext *ctx);
 static int segments_lit(void);
 static void set_level(int value, int scale, bool available);
+static GBitmap *overlay_icon(void);
+static bool segments_visible(void);
+static void sync_source_subscription(void);
 static void subscribe_source(void);
 static void unsubscribe_source(void);
 static void on_watch_battery(const BatteryState *state);
 static void on_phone_battery(const PhoneBatteryState *state);
 static void on_steps(const StepsState *state);
 static void on_seconds(const SecondsState *state);
+static void on_bluetooth(const BluetoothState *state);
+static void on_quiet_time(const QuietTimeState *state);
+static GBitmap *load_icon(uint32_t resource_id);
+static void icon_set_white(GBitmap *bitmap);
+static void mark_dirty(void);
 
 void status_box_init(Layer *parent)
 {
@@ -48,19 +66,47 @@ void status_box_init(Layer *parent)
     s_value = 0;
     s_scale = 1;
     s_available = true;
+    s_bluetooth_icon_enabled = settings_status_box_bluetooth_icon_enabled();
+    s_quiet_icon_enabled = settings_status_box_quiet_time_icon_enabled();
+    s_bluetooth_connected = true;
+    s_quiet_time_active = false;
     s_subscription = -1;
+    s_bluetooth_subscription = -1;
+    s_quiet_subscription = -1;
+    s_bt_icon = s_bluetooth_icon_enabled ? load_icon(RESOURCE_ID_ICON_BT_DISCONNECTED) : NULL;
+    s_quiet_icon = s_quiet_icon_enabled ? load_icon(RESOURCE_ID_ICON_QUIET_TIME_ACTIVE) : NULL;
 
     s_layer = layer_create(status_box_frame());
     layer_set_update_proc(s_layer, status_box_update);
     layer_add_child(parent, s_layer);
-    subscribe_source();
+    if (s_bluetooth_icon_enabled)
+    {
+        s_bluetooth_subscription = ag_bluetooth_subscribe(on_bluetooth);
+    }
+    if (s_quiet_icon_enabled)
+    {
+        s_quiet_subscription = ag_quiet_time_subscribe(on_quiet_time);
+    }
+    sync_source_subscription();
 }
 
 void status_box_deinit(void)
 {
+    s_quiet_subscription = ag_quiet_time_unsubscribe(s_quiet_subscription);
+    s_bluetooth_subscription = ag_bluetooth_unsubscribe(s_bluetooth_subscription);
     unsubscribe_source();
     layer_destroy(s_layer);
     s_layer = NULL;
+    if (s_bt_icon)
+    {
+        gbitmap_destroy(s_bt_icon);
+    }
+    if (s_quiet_icon)
+    {
+        gbitmap_destroy(s_quiet_icon);
+    }
+    s_bt_icon = NULL;
+    s_quiet_icon = NULL;
 }
 
 static GRect status_box_frame(void)
@@ -75,6 +121,14 @@ static GRect status_box_frame(void)
 static void status_box_update(Layer *layer, GContext *ctx)
 {
     const GRect bounds = layer_get_bounds(layer);
+    GBitmap *icon = overlay_icon();
+    if (icon)
+    {
+        graphics_context_set_compositing_mode(ctx, GCompOpSet);
+        graphics_draw_bitmap_in_rect(ctx, icon, bounds);
+        return;
+    }
+
     graphics_context_set_fill_color(ctx, GColorWhite);
     graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
@@ -134,9 +188,102 @@ static void set_level(int value, int scale, bool available)
     s_value = value;
     s_scale = scale;
     s_available = available;
+    mark_dirty();
+}
+
+static void on_bluetooth(const BluetoothState *state)
+{
+    if (s_bluetooth_connected == state->connected)
+    {
+        return;
+    }
+
+    s_bluetooth_connected = state->connected;
+    sync_source_subscription();
+    mark_dirty();
+}
+
+static void on_quiet_time(const QuietTimeState *state)
+{
+    if (s_quiet_time_active == state->active)
+    {
+        return;
+    }
+
+    s_quiet_time_active = state->active;
+    sync_source_subscription();
+    mark_dirty();
+}
+
+static GBitmap *load_icon(uint32_t resource_id)
+{
+    GBitmap *bitmap = gbitmap_create_with_resource(resource_id);
+    icon_set_white(bitmap);
+    return bitmap;
+}
+
+static void icon_set_white(GBitmap *bitmap)
+{
+    if (!bitmap)
+    {
+        return;
+    }
+
+    GColor *palette = gbitmap_get_palette(bitmap);
+    if (!palette || gbitmap_get_format(bitmap) != GBitmapFormat1BitPalette)
+    {
+        return;
+    }
+
+    for (size_t i = 0; i < 2; i++)
+    {
+        if (palette[i].a != 0)
+        {
+            palette[i] = GColorWhite;
+        }
+    }
+}
+
+static void mark_dirty(void)
+{
     if (s_layer)
     {
         layer_mark_dirty(s_layer);
+    }
+}
+
+static GBitmap *overlay_icon(void)
+{
+    if (s_bluetooth_icon_enabled && !s_bluetooth_connected)
+    {
+        return s_bt_icon;
+    }
+    if (s_quiet_icon_enabled && s_quiet_time_active)
+    {
+        return s_quiet_icon;
+    }
+    return NULL;
+}
+
+static bool segments_visible(void)
+{
+    return overlay_icon() == NULL;
+}
+
+static void sync_source_subscription(void)
+{
+    if (segments_visible())
+    {
+        if (s_subscription < 0)
+        {
+            subscribe_source();
+        }
+        return;
+    }
+
+    if (s_subscription >= 0)
+    {
+        unsubscribe_source();
     }
 }
 

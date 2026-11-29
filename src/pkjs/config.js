@@ -182,6 +182,18 @@ module.exports = [
         { "label": "Step goal", "value": "StepGoal" },
         { "label": "Seconds", "value": "Seconds" }
       ]
+    },
+    {
+      "type": "toggle",
+      "messageKey": "StatusBoxBluetoothIcon",
+      "label": "Bluetooth disconnected icon",
+      "defaultValue": true
+    },
+    {
+      "type": "toggle",
+      "messageKey": "StatusBoxQuietTimeIcon",
+      "label": "Quiet time icon",
+      "defaultValue": true
     }
   ]),
 

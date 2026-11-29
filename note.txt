@@ -5,3 +5,6 @@ complications
 tutte le lingue con gli accenti
 unobstructed
 min/max temperature
+icone bt off e quiet time
+defaults (soprattutto per i secondi)
+status box (e se facessimo dei rettangolini direttamente senza sfondo?)

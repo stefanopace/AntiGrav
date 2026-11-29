@@ -32,6 +32,8 @@ typedef struct ClaySettings
     BarSource ui_left_bar_source;
     BarSource ui_right_bar_source;
     BarSource ui_status_box_source;
+    bool ui_status_box_bluetooth_icon;
+    bool ui_status_box_quiet_time_icon;
 } ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= PERSIST_DATA_MAX_LENGTH, "ClaySettings exceeds persist limit");
@@ -147,6 +149,16 @@ BarSource settings_right_bar_source()
 BarSource settings_status_box_source()
 {
     return settings.ui_status_box_source;
+}
+
+bool settings_status_box_bluetooth_icon_enabled()
+{
+    return settings.ui_status_box_bluetooth_icon;
+}
+
+bool settings_status_box_quiet_time_icon_enabled()
+{
+    return settings.ui_status_box_quiet_time_icon;
 }
 
 bool ag_settings_hours_leading_zero_enabled()
@@ -278,6 +290,8 @@ static void default_settings(void)
     settings.ui_left_bar_source = BAR_SOURCE_WATCH_BATTERY;
     settings.ui_right_bar_source = BAR_SOURCE_WATCH_BATTERY;
     settings.ui_status_box_source = BAR_SOURCE_WATCH_BATTERY;
+    settings.ui_status_box_bluetooth_icon = true;
+    settings.ui_status_box_quiet_time_icon = true;
 }
 
 static void settings_save(void)
@@ -303,6 +317,8 @@ static void settings_update(DictionaryIterator *iter)
     assign_name(iter, &MESSAGE_KEY_LeftBarSource, s_left_bar_sources, &settings.ui_left_bar_source, assign_enum);
     assign_name(iter, &MESSAGE_KEY_RightBarSource, s_left_bar_sources, &settings.ui_right_bar_source, assign_enum);
     assign_name(iter, &MESSAGE_KEY_StatusBoxSource, s_left_bar_sources, &settings.ui_status_box_source, assign_enum);
+    assign_bool(iter, &MESSAGE_KEY_StatusBoxBluetoothIcon, &settings.ui_status_box_bluetooth_icon);
+    assign_bool(iter, &MESSAGE_KEY_StatusBoxQuietTimeIcon, &settings.ui_status_box_quiet_time_icon);
     assign_bool(iter, &MESSAGE_KEY_HideSecondsOnQuietTime, &settings.model_hide_seconds_on_quiet_time);
     assign_bool(iter, &MESSAGE_KEY_HoursLeadingZero, &settings.model_hours_leading_zero_enabled);
     assign_bool(iter, &MESSAGE_KEY_MinutesLeadingZero, &settings.model_minutes_leading_zero_enabled);
