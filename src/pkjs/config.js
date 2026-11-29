@@ -165,6 +165,23 @@ module.exports = [
         { "label": "Step goal", "value": "StepGoal" },
         { "label": "Seconds", "value": "Seconds" }
       ]
+    },
+    {
+      "type": "heading",
+      "defaultValue": "Status box",
+      "size": "3"
+    },
+    {
+      "type": "select",
+      "messageKey": "StatusBoxSource",
+      "label": "Source",
+      "defaultValue": "WatchBattery",
+      "options": [
+        { "label": "Watch battery", "value": "WatchBattery" },
+        { "label": "Phone battery", "value": "PhoneBattery" },
+        { "label": "Step goal", "value": "StepGoal" },
+        { "label": "Seconds", "value": "Seconds" }
+      ]
     }
   ]),
 

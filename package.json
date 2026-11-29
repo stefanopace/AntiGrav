@@ -30,6 +30,7 @@
       "Language",
       "LeftBarSource",
       "RightBarSource",
+      "StatusBoxSource",
       "HideSecondsOnQuietTime",
       "HoursLeadingZero",
       "MinutesLeadingZero",

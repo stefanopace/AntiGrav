@@ -7,6 +7,7 @@
 #include "ui/clock/big_clock.h"
 #include "ui/complication/left_bar.h"
 #include "ui/complication/right_bar.h"
+#include "ui/complication/status_box.h"
 #include "ui/date/date_digits.h"
 #include "ui/date/day_name.h"
 #include "ui/layout.h"
@@ -55,6 +56,7 @@ static void main_window_load(Window *window)
   date_digits_init(layout_parent_layer());
   left_bar_init(layout_parent_layer());
   right_bar_init(layout_parent_layer());
+  status_box_init(layout_parent_layer());
 
   ag_phone_battery_request();
 }
@@ -63,6 +65,7 @@ static void main_window_unload(Window *window)
 {
   (void)window;
 
+  status_box_deinit();
   right_bar_deinit();
   left_bar_deinit();
   date_digits_deinit();

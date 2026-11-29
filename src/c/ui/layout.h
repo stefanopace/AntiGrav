@@ -82,4 +82,21 @@
 #define RIGHT_BAR_HEIGHT LEFT_BAR_HEIGHT
 #define RIGHT_BAR_RIGHT_X (LEFT_BAR_RIGHT_X + LEFT_BAR_WIDTH + BAR_GAP)
 
+/* Status box. A square with four segment squares, clockwise from the top right.
+   Segment positions are offsets inside the box. RIGHT_X is the right-wrist position. */
+#define STATUS_BOX_X 147
+#define STATUS_BOX_Y 11
+#define STATUS_BOX_WIDTH 16
+#define STATUS_BOX_HEIGHT 16
+#define STATUS_BOX_RIGHT_X 37
+#define STATUS_BOX_SEG_SIZE 5
+#define STATUS_BOX_SEG_TR_X 9
+#define STATUS_BOX_SEG_TR_Y 2
+#define STATUS_BOX_SEG_BR_X 9
+#define STATUS_BOX_SEG_BR_Y 9
+#define STATUS_BOX_SEG_BL_X 2
+#define STATUS_BOX_SEG_BL_Y 9
+#define STATUS_BOX_SEG_TL_X 2
+#define STATUS_BOX_SEG_TL_Y 2
+
 Layer *layout_parent_layer(void);

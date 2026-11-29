@@ -33,6 +33,7 @@ bool settings_right_wrist_enabled();
 SettingsLanguage settings_language();
 BarSource settings_left_bar_source();
 BarSource settings_right_bar_source();
+BarSource settings_status_box_source();
 bool ag_settings_hours_leading_zero_enabled();
 bool ag_settings_minutes_leading_zero_enabled();
 bool ag_settings_seconds_leading_zero_enabled();
