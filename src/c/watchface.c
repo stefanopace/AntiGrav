@@ -10,6 +10,7 @@
 #include "ui/complication/status_box.h"
 #include "ui/date/date_digits.h"
 #include "ui/date/day_name.h"
+#include "ui/colors.h"
 #include "ui/layout.h"
 
 static Window *s_main_window;
@@ -49,7 +50,7 @@ static void main_window_load(Window *window)
   ag_phone_battery_init();
   ag_unobstructed_init(window);
 
-  window_set_background_color(window, GColorBlack);
+  colors_init(window);
   big_clock_init(layout_parent_layer());
   aux_clock_init(layout_parent_layer());
   day_name_init(layout_parent_layer());

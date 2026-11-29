@@ -29,6 +29,8 @@ typedef struct ClaySettings
     bool model_hide_seconds_on_quiet_time;
     bool ui_right_wrist;
     int ui_font;
+    int ui_accent_color;
+    bool ui_invert_colors;
     SettingsLanguage ui_language;
     BarSource ui_left_bar_source;
     BarSource ui_right_bar_source;
@@ -111,6 +113,7 @@ static void apply_message(DictionaryIterator *iter);
 static void settings_update(DictionaryIterator *iter);
 static void assign_bool(DictionaryIterator *iter, const uint32_t *key, bool *dest);
 static void assign_font(DictionaryIterator *iter);
+static void assign_color(DictionaryIterator *iter, const uint32_t *key, int *dest);
 static void assign_name(DictionaryIterator *iter, const uint32_t *key,
                         const SettingName *names, void *dest,
                         void (*assign)(void *dest, uint8_t value));
@@ -140,6 +143,16 @@ int settings_font(void)
         return 0;
     }
     return settings.ui_font;
+}
+
+int settings_accent_color(void)
+{
+    return settings.ui_accent_color;
+}
+
+bool settings_invert_colors_enabled(void)
+{
+    return settings.ui_invert_colors;
 }
 
 SettingsLanguage settings_language()
@@ -298,6 +311,8 @@ static void default_settings(void)
     settings.model_hide_seconds_on_quiet_time = false;
     settings.ui_right_wrist = false;
     settings.ui_font = 2;
+    settings.ui_accent_color = 0xFFFFFF;
+    settings.ui_invert_colors = false;
     settings.ui_language = EN;
     settings.ui_left_bar_source = BAR_SOURCE_WATCH_BATTERY;
     settings.ui_right_bar_source = BAR_SOURCE_WATCH_BATTERY;
@@ -326,6 +341,8 @@ static void settings_update(DictionaryIterator *iter)
 {
     assign_bool(iter, &MESSAGE_KEY_RightWrist, &settings.ui_right_wrist);
     assign_font(iter);
+    assign_color(iter, &MESSAGE_KEY_ColorAccent, &settings.ui_accent_color);
+    assign_bool(iter, &MESSAGE_KEY_InvertColors, &settings.ui_invert_colors);
     assign_name(iter, &MESSAGE_KEY_Language, s_language_names, &settings.ui_language, assign_enum);
     assign_name(iter, &MESSAGE_KEY_LeftBarSource, s_left_bar_sources, &settings.ui_left_bar_source, assign_enum);
     assign_name(iter, &MESSAGE_KEY_RightBarSource, s_left_bar_sources, &settings.ui_right_bar_source, assign_enum);
@@ -375,6 +392,16 @@ static void assign_font(DictionaryIterator *iter)
         value = 4;
     }
     settings.ui_font = value;
+}
+
+static void assign_color(DictionaryIterator *iter, const uint32_t *key, int *dest)
+{
+    Tuple *tuple = dict_find(iter, *key);
+    if (!tuple)
+    {
+        return;
+    }
+    *dest = tuple->value->int32;
 }
 
 static void assign_bool(DictionaryIterator *iter, const uint32_t *key, bool *dest)

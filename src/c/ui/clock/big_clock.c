@@ -2,6 +2,7 @@
 
 #include "../../models/clock.h"
 #include "../../settings.h"
+#include "../colors.h"
 #include "../font_style.h"
 #include "../layout.h"
 #include "big_clock.h"
@@ -138,7 +139,7 @@ static GBitmap *digit_bitmap_load(int slot, int digit)
     }
 
     state->bitmap = gbitmap_create_with_resource(resource);
-    gbitmap_set_ink_color(state->bitmap, GColorWhite);
+    gbitmap_set_ink_color(state->bitmap, colors_get(COLOR_CLOCK));
     state->digit = digit;
     state->loaded = state->bitmap != NULL;
     return state->bitmap;

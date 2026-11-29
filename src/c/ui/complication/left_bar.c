@@ -1,6 +1,7 @@
 #include <pebble.h>
 
 #include "../../settings.h"
+#include "../colors.h"
 #include "../layout.h"
 #include "left_bar.h"
 #include "solid_bar.h"
@@ -11,7 +12,7 @@ static GRect left_bar_frame(void);
 
 void left_bar_init(Layer *parent)
 {
-    s_bar = solid_bar_create(parent, left_bar_frame(), settings_left_bar_source());
+    s_bar = solid_bar_create(parent, left_bar_frame(), settings_left_bar_source(), COLOR_LEFT_BAR);
 }
 
 void left_bar_deinit(void)

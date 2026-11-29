@@ -7,6 +7,7 @@
 #include "../../models/seconds.h"
 #include "../../models/steps.h"
 #include "../../settings.h"
+#include "../colors.h"
 #include "../layout.h"
 #include "status_box.h"
 
@@ -57,7 +58,7 @@ static void on_seconds(const SecondsState *state);
 static void on_bluetooth(const BluetoothState *state);
 static void on_quiet_time(const QuietTimeState *state);
 static GBitmap *load_icon(uint32_t resource_id);
-static void icon_set_white(GBitmap *bitmap);
+static void icon_set_ink(GBitmap *bitmap, GColor ink);
 static void mark_dirty(void);
 
 void status_box_init(Layer *parent)
@@ -129,11 +130,11 @@ static void status_box_update(Layer *layer, GContext *ctx)
         return;
     }
 
-    graphics_context_set_fill_color(ctx, GColorWhite);
+    graphics_context_set_fill_color(ctx, colors_get(COLOR_STATUS_BOX));
     graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
     const int lit = segments_lit();
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, colors_get(COLOR_STATUS_MARK));
     for (int i = 0; i < lit; i++)
     {
         graphics_fill_rect(ctx,
@@ -218,11 +219,11 @@ static void on_quiet_time(const QuietTimeState *state)
 static GBitmap *load_icon(uint32_t resource_id)
 {
     GBitmap *bitmap = gbitmap_create_with_resource(resource_id);
-    icon_set_white(bitmap);
+    icon_set_ink(bitmap, colors_get(COLOR_STATUS_BOX));
     return bitmap;
 }
 
-static void icon_set_white(GBitmap *bitmap)
+static void icon_set_ink(GBitmap *bitmap, GColor ink)
 {
     if (!bitmap)
     {
@@ -239,7 +240,7 @@ static void icon_set_white(GBitmap *bitmap)
     {
         if (palette[i].a != 0)
         {
-            palette[i] = GColorWhite;
+            palette[i] = ink;
         }
     }
 }

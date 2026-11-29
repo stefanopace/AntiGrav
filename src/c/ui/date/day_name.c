@@ -2,6 +2,7 @@
 
 #include "../../models/date.h"
 #include "../../settings.h"
+#include "../colors.h"
 #include "../font_style.h"
 #include "../layout.h"
 #include "day_name.h"
@@ -50,7 +51,7 @@ static TextLayer *create_letter_layer(Layer *parent, GRect frame)
 {
     TextLayer *layer = text_layer_create(frame);
     text_layer_set_background_color(layer, GColorClear);
-    text_layer_set_text_color(layer, GColorWhite);
+    text_layer_set_text_color(layer, colors_get(COLOR_DAY_NAME));
     text_layer_set_text_alignment(layer, GTextAlignmentLeft);
     text_layer_set_overflow_mode(layer, GTextOverflowModeFill);
     text_layer_set_font(layer, s_font);

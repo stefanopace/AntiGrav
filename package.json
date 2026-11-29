@@ -28,6 +28,8 @@
     "messageKeys": [
       "RightWrist",
       "Font",
+      "ColorAccent",
+      "InvertColors",
       "Language",
       "LeftBarSource",
       "RightBarSource",

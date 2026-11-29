@@ -5,6 +5,7 @@
 #include "../../models/seconds.h"
 #include "../../models/steps.h"
 #include "../../settings.h"
+#include "../colors.h"
 #include "solid_bar.h"
 
 /* Solid bars draw a hairline on the short side when the source has no value. */
@@ -16,6 +17,7 @@ struct SolidBar
     bool used;
     Layer *layer;
     BarSource source;
+    ColorId color;
     int value;
     int scale;
     bool available;
@@ -34,7 +36,7 @@ static void on_phone_battery(const PhoneBatteryState *state);
 static void on_steps(const StepsState *state);
 static void on_seconds(const SecondsState *state);
 
-SolidBar *solid_bar_create(Layer *parent, GRect frame, BarSource source)
+SolidBar *solid_bar_create(Layer *parent, GRect frame, BarSource source, ColorId color)
 {
     SolidBar *bar = NULL;
     for (int i = 0; i < SOLID_BAR_SLOTS; i++)
@@ -53,6 +55,7 @@ SolidBar *solid_bar_create(Layer *parent, GRect frame, BarSource source)
     *bar = (SolidBar){0};
     bar->used = true;
     bar->source = source;
+    bar->color = color;
     bar->scale = 1;
     bar->available = true;
     bar->subscription = -1;
@@ -85,7 +88,7 @@ static void solid_bar_update(Layer *layer, GContext *ctx)
     }
 
     const GRect bounds = layer_get_bounds(layer);
-    graphics_context_set_fill_color(ctx, GColorWhite);
+    graphics_context_set_fill_color(ctx, colors_get(bar->color));
 
     if (!bar->available)
     {

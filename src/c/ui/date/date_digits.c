@@ -2,6 +2,7 @@
 
 #include "../../models/date.h"
 #include "../../settings.h"
+#include "../colors.h"
 #include "../font_style.h"
 #include "../layout.h"
 #include "date_digits.h"
@@ -22,7 +23,8 @@ static GFont s_tilt_font;
 static GFont s_square_font;
 static int s_date_subscription = -1;
 
-static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font);
+static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font, GColor color);
+static GColor digit_color(int slot);
 static GRect digit_frame(int slot);
 static GFont digit_font(int slot);
 static void split_two(const char *text, int *dec, int *uni, bool *dec_visible);
@@ -38,7 +40,7 @@ void date_digits_init(Layer *parent)
     for (int slot = 0; slot < DATE_DIGIT_COUNT; slot++)
     {
         s_digit_text[slot][0] = '\0';
-        s_digit_layers[slot] = create_digit_layer(parent, digit_frame(slot), digit_font(slot));
+        s_digit_layers[slot] = create_digit_layer(parent, digit_frame(slot), digit_font(slot), digit_color(slot));
     }
 
     s_date_subscription = ag_date_subscribe(apply_date);
@@ -63,11 +65,23 @@ void date_digits_deinit(void)
     s_square_font = NULL;
 }
 
-static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font)
+static GColor digit_color(int slot)
+{
+    switch (slot)
+    {
+    case DATE_MONTH_DEC:
+    case DATE_MONTH_UNI:
+        return colors_get(COLOR_MONTH);
+    default:
+        return colors_get(COLOR_DAY_DIGITS);
+    }
+}
+
+static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font, GColor color)
 {
     TextLayer *layer = text_layer_create(frame);
     text_layer_set_background_color(layer, GColorClear);
-    text_layer_set_text_color(layer, GColorWhite);
+    text_layer_set_text_color(layer, color);
     text_layer_set_text_alignment(layer, GTextAlignmentLeft);
     text_layer_set_overflow_mode(layer, GTextOverflowModeFill);
     text_layer_set_font(layer, font);

@@ -69,6 +69,24 @@ module.exports = [
       "type": "font-slider",
       "messageKey": "Font",
       "defaultValue": 2
+    },
+    {
+      "type": "heading",
+      "defaultValue": "Colors",
+      "size": "3"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorAccent",
+      "label": "Accent color",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "toggle",
+      "messageKey": "InvertColors",
+      "label": "Invert colors",
+      "defaultValue": false
     }
   ]),
   groupedSection("time-date", [
