@@ -2,6 +2,7 @@
 #include "settings.h"
 #include "message_keys.auto.h"
 #include "models/message.h"
+#include "ui/colors.h"
 
 static int s_message_subscription = -1;
 
@@ -31,6 +32,8 @@ typedef struct ClaySettings
     int ui_font;
     int ui_accent_color;
     bool ui_invert_colors;
+    bool ui_advanced_colors;
+    int ui_color[COLOR_COUNT];
     SettingsLanguage ui_language;
     BarSource ui_left_bar_source;
     BarSource ui_right_bar_source;
@@ -153,6 +156,20 @@ int settings_accent_color(void)
 bool settings_invert_colors_enabled(void)
 {
     return settings.ui_invert_colors;
+}
+
+bool settings_advanced_colors_enabled(void)
+{
+    return settings.ui_advanced_colors;
+}
+
+int settings_color_override(int slot)
+{
+    if (slot < 0 || slot >= COLOR_COUNT)
+    {
+        return 0xFFFFFF;
+    }
+    return settings.ui_color[slot];
 }
 
 SettingsLanguage settings_language()
@@ -313,6 +330,11 @@ static void default_settings(void)
     settings.ui_font = 2;
     settings.ui_accent_color = 0xFFFFFF;
     settings.ui_invert_colors = false;
+    settings.ui_advanced_colors = false;
+    for (int slot = 0; slot < COLOR_COUNT; slot++)
+    {
+        settings.ui_color[slot] = slot == COLOR_BACKGROUND ? 0x000000 : 0xFFFFFF;
+    }
     settings.ui_language = EN;
     settings.ui_left_bar_source = BAR_SOURCE_WATCH_BATTERY;
     settings.ui_right_bar_source = BAR_SOURCE_WATCH_BATTERY;
@@ -343,6 +365,16 @@ static void settings_update(DictionaryIterator *iter)
     assign_font(iter);
     assign_color(iter, &MESSAGE_KEY_ColorAccent, &settings.ui_accent_color);
     assign_bool(iter, &MESSAGE_KEY_InvertColors, &settings.ui_invert_colors);
+    assign_bool(iter, &MESSAGE_KEY_AdvancedColors, &settings.ui_advanced_colors);
+    assign_color(iter, &MESSAGE_KEY_ColorBackground, &settings.ui_color[COLOR_BACKGROUND]);
+    assign_color(iter, &MESSAGE_KEY_ColorHours, &settings.ui_color[COLOR_HOURS]);
+    assign_color(iter, &MESSAGE_KEY_ColorMinutes, &settings.ui_color[COLOR_MINUTES]);
+    assign_color(iter, &MESSAGE_KEY_ColorDayDigits, &settings.ui_color[COLOR_DAY_DIGITS]);
+    assign_color(iter, &MESSAGE_KEY_ColorDayName, &settings.ui_color[COLOR_DAY_NAME]);
+    assign_color(iter, &MESSAGE_KEY_ColorMonth, &settings.ui_color[COLOR_MONTH]);
+    assign_color(iter, &MESSAGE_KEY_ColorLeftBar, &settings.ui_color[COLOR_LEFT_BAR]);
+    assign_color(iter, &MESSAGE_KEY_ColorRightBar, &settings.ui_color[COLOR_RIGHT_BAR]);
+    assign_color(iter, &MESSAGE_KEY_ColorStatusBox, &settings.ui_color[COLOR_STATUS_BOX]);
     assign_name(iter, &MESSAGE_KEY_Language, s_language_names, &settings.ui_language, assign_enum);
     assign_name(iter, &MESSAGE_KEY_LeftBarSource, s_left_bar_sources, &settings.ui_left_bar_source, assign_enum);
     assign_name(iter, &MESSAGE_KEY_RightBarSource, s_left_bar_sources, &settings.ui_right_bar_source, assign_enum);

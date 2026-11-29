@@ -13,7 +13,7 @@ static GFont s_tilt_font;
 static GFont s_square_font;
 static int s_clock_subscription = -1;
 
-static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font);
+static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font, GColor color);
 static GRect digit_frame(int slot);
 static GFont digit_font(int slot);
 static void apply_digits(const ClockState *state);
@@ -27,7 +27,7 @@ void aux_clock_init(Layer *parent)
     for (int slot = 0; slot < CLOCK_DIGIT_COUNT; slot++)
     {
         s_digit_text[slot][0] = '\0';
-        s_digit_layers[slot] = create_digit_layer(parent, digit_frame(slot), digit_font(slot));
+        s_digit_layers[slot] = create_digit_layer(parent, digit_frame(slot), digit_font(slot), colors_clock_digit(slot));
     }
 
     s_clock_subscription = ag_clock_subscribe(apply_digits);
@@ -50,11 +50,11 @@ void aux_clock_deinit(void)
     s_square_font = NULL;
 }
 
-static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font)
+static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font, GColor color)
 {
     TextLayer *layer = text_layer_create(frame);
     text_layer_set_background_color(layer, GColorClear);
-    text_layer_set_text_color(layer, colors_get(COLOR_AUX));
+    text_layer_set_text_color(layer, color);
     text_layer_set_text_alignment(layer, GTextAlignmentLeft);
     text_layer_set_overflow_mode(layer, GTextOverflowModeFill);
     text_layer_set_font(layer, font);

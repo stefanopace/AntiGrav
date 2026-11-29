@@ -134,7 +134,7 @@ static void status_box_update(Layer *layer, GContext *ctx)
     graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
     const int lit = segments_lit();
-    graphics_context_set_fill_color(ctx, colors_get(COLOR_STATUS_MARK));
+    graphics_context_set_fill_color(ctx, colors_get(COLOR_BACKGROUND));
     for (int i = 0; i < lit; i++)
     {
         graphics_fill_rect(ctx,

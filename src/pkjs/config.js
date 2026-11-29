@@ -43,7 +43,8 @@ module.exports = [
       { "label": "Style", "value": "style" },
       { "label": "Date & Time", "value": "time-date" },
       { "label": "Complications", "value": "complications" },
-      { "label": "Behaviors", "value": "behaviours" }
+      { "label": "Behaviors", "value": "behaviours" },
+      { "label": "Colors", "value": "colors" }
     ]
   },
 
@@ -329,6 +330,84 @@ module.exports = [
       "min": 0,
       "max": 30000,
       "step": 1000
+    }
+  ]),
+
+  groupedSection("colors", [
+    {
+      "type": "heading",
+      "defaultValue": "Custom colors",
+      "size": "3"
+    },
+    {
+      "type": "toggle",
+      "messageKey": "AdvancedColors",
+      "label": "Enable",
+      "description": "ⓘ The colors below will override the colors defined in the Style tab",
+      "defaultValue": false
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorBackground",
+      "label": "Background",
+      "defaultValue": "000000"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorHours",
+      "label": "Hours",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorMinutes",
+      "label": "Minutes",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorDayName",
+      "label": "Weekday",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorMonth",
+      "label": "Month",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorDayDigits",
+      "label": "Day",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorLeftBar",
+      "label": "Left bar",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorRightBar",
+      "label": "Right bar",
+      "defaultValue": "FFFFFF"
+    },
+    {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorStatusBox",
+      "label": "Status box",
+      "defaultValue": "FFFFFF"
     }
   ]),
 

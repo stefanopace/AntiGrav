@@ -33,6 +33,8 @@ bool settings_right_wrist_enabled();
 int settings_font(void);
 int settings_accent_color(void);
 bool settings_invert_colors_enabled(void);
+bool settings_advanced_colors_enabled(void);
+int settings_color_override(int slot);
 SettingsLanguage settings_language();
 BarSource settings_left_bar_source();
 BarSource settings_right_bar_source();

@@ -139,7 +139,7 @@ static GBitmap *digit_bitmap_load(int slot, int digit)
     }
 
     state->bitmap = gbitmap_create_with_resource(resource);
-    gbitmap_set_ink_color(state->bitmap, colors_get(COLOR_CLOCK));
+    gbitmap_set_ink_color(state->bitmap, colors_clock_digit(slot));
     state->digit = digit;
     state->loaded = state->bitmap != NULL;
     return state->bitmap;
