@@ -17,7 +17,8 @@ enum
     SETTINGS_VERSION_FONT_ID = 2,
     SETTINGS_VERSION_SECONDS_VISIBILITY = 3,
     SETTINGS_VERSION_COMBO_CONTENT = 4,
-    SETTINGS_VERSION_CURRENT = SETTINGS_VERSION_COMBO_CONTENT,
+    SETTINGS_VERSION_REVEAL_OFF = 5,
+    SETTINGS_VERSION_CURRENT = SETTINGS_VERSION_REVEAL_OFF,
 };
 
 typedef struct ClaySettings
@@ -46,8 +47,6 @@ typedef struct ClaySettings
     bool ui_low_battery_icon_enabled;
     bool model_hide_seconds_on_low_battery;
     int model_show_seconds_tap_count;
-    int model_hide_seconds_tap_count;
-    bool model_seconds_start_active;
     int model_step_goal;
     bool ui_goal_icon_enabled;
     SlotContent ui_slot_contents[SLOT_COUNT];
@@ -93,6 +92,8 @@ typedef struct ClaySettings
     GabbroDateContent ui_gabbro_date_below;
     PinPopupLarge ui_pin_popup_large;
     SlotPlaceholder ui_seconds_bar_placeholder;
+    int model_hide_seconds_tap_count;
+    bool model_seconds_start_active;
 } ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= PERSIST_DATA_MAX_LENGTH, "ClaySettings exceeds persist limit");
@@ -265,6 +266,7 @@ static int settings_version(void);
 static void migrate_persisted_font(int version);
 static void migrate_seconds_visibility(int version);
 static void migrate_combo_contents(int version);
+static void migrate_reveal_off(int version);
 static void settings_save(void);
 static void apply_message(DictionaryIterator *iter);
 static void settings_update(DictionaryIterator *iter);
@@ -591,6 +593,7 @@ void ag_settings_init(void (*reset)(void))
                 migrate_persisted_font(version);
                 migrate_seconds_visibility(version);
                 migrate_combo_contents(version);
+                migrate_reveal_off(version);
                 settings_save();
             }
         }
@@ -808,6 +811,23 @@ static void migrate_seconds_visibility(int version)
         settings.deprecated_seconds_visibility = 3;
     }
     settings.model_flick_disabled_on_quiet_time = false;
+}
+
+static void migrate_reveal_off(int version)
+{
+    if (version >= SETTINGS_VERSION_REVEAL_OFF)
+    {
+        return;
+    }
+    if (settings.model_show_seconds_tap_count != 0)
+    {
+        return;
+    }
+
+    settings.model_show_seconds_tap_count = 1;
+    settings.model_seconds_show_on_tap_duration = 0;
+    settings.model_seconds_start_active = true;
+    settings.model_hide_seconds_tap_count = 0;
 }
 
 static void settings_save(void)

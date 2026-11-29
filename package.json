@@ -54,8 +54,6 @@
       "Language",
       "ShowOnTapDuration",
       "ShowSecondsOnTapCount",
-      "HideSecondsOnTapCount",
-      "SecondsStartActive",
       "HideSecondsOnLowBattery",
       "BatteryStyle",
       "BtIconEnabled",
@@ -115,7 +113,9 @@
       "GabbroDateAbove",
       "GabbroDateBelow",
       "PinPopupLarge",
-      "SecondsBarPlaceholder"
+      "SecondsBarPlaceholder",
+      "HideSecondsOnTapCount",
+      "SecondsStartActive"
     ],
     "resources": {
       "media": [
