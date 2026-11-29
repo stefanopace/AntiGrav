@@ -1,10 +1,10 @@
-altri font
+- [ ] altri font
 sfumature centrali
 flint
-complications
+- [x] complications
 tutte le lingue con gli accenti
 unobstructed
 min/max temperature
-icone bt off e quiet time
+- [x] icone bt off e quiet time
 defaults (soprattutto per i secondi)
 status box (e se facessimo dei rettangolini direttamente senza sfondo?)

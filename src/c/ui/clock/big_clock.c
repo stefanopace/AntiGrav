@@ -2,21 +2,9 @@
 
 #include "../../models/clock.h"
 #include "../../settings.h"
+#include "../font_style.h"
 #include "../layout.h"
 #include "big_clock.h"
-
-static const uint32_t s_digit_resources[10] = {
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_0,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_1,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_2,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_3,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_4,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_5,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_6,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_7,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_8,
-    RESOURCE_ID_CLOCK_DIGIT_SQUARE_9,
-};
 
 typedef struct
 {
@@ -167,7 +155,7 @@ static uint32_t digit_resource(int digit)
     {
         return 0;
     }
-    return s_digit_resources[digit];
+    return font_style_clock_digit(digit);
 }
 
 static void gbitmap_set_ink_color(GBitmap *bitmap, GColor ink)

@@ -2,6 +2,7 @@
 
 #include "../../models/clock.h"
 #include "../../settings.h"
+#include "../font_style.h"
 #include "../layout.h"
 #include "aux_clock.h"
 
@@ -19,8 +20,8 @@ static void apply_digit(int slot, const ClockDigit *digit);
 
 void aux_clock_init(Layer *parent)
 {
-    s_tilt_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_AUX_TILT_SQUARE_14));
-    s_square_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_AUX_SQUARE_36));
+    s_tilt_font = fonts_load_custom_font(resource_get_handle(font_style_aux_tilt()));
+    s_square_font = fonts_load_custom_font(resource_get_handle(font_style_aux()));
 
     for (int slot = 0; slot < CLOCK_DIGIT_COUNT; slot++)
     {

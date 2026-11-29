@@ -2,6 +2,7 @@
 
 #include "../../models/date.h"
 #include "../../settings.h"
+#include "../font_style.h"
 #include "../layout.h"
 #include "day_name.h"
 
@@ -19,7 +20,7 @@ static void apply_day(const DateState *state);
 
 void day_name_init(Layer *parent)
 {
-    s_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_DAY_SQUARE_22));
+    s_font = fonts_load_custom_font(resource_get_handle(font_style_day()));
 
     for (int index = 0; index < DAY_LETTER_COUNT; index++)
     {

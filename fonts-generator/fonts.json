@@ -1,10 +1,6 @@
 {
     "fonts": [
         {
-            "name": "clock_square",
-            "order": "0123456789"
-        },
-        {
             "name": "aux_square",
             "order": "0123456789"
         },
@@ -18,6 +14,70 @@
         },
         {
             "name": "day_square",
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+            "name": "aux_soft",
+            "order": "0123456789"
+        },
+        {
+            "name": "month_soft",
+            "order": "0123456789"
+        },
+        {
+            "name": "aux_tilt_soft",
+            "order": "0123456789"
+        },
+        {
+            "name": "day_soft",
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+            "name": "aux_round",
+            "order": "0123456789"
+        },
+        {
+            "name": "month_round",
+            "order": "0123456789"
+        },
+        {
+            "name": "aux_tilt_round",
+            "order": "0123456789"
+        },
+        {
+            "name": "day_round",
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+            "name": "aux_disc",
+            "order": "0123456789"
+        },
+        {
+            "name": "month_disc",
+            "order": "0123456789"
+        },
+        {
+            "name": "aux_tilt_disc",
+            "order": "0123456789"
+        },
+        {
+            "name": "day_disc",
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+            "name": "aux_circle",
+            "order": "0123456789"
+        },
+        {
+            "name": "month_circle",
+            "order": "0123456789"
+        },
+        {
+            "name": "aux_tilt_circle",
+            "order": "0123456789"
+        },
+        {
+            "name": "day_circle",
             "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         }
     ]

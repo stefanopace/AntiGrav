@@ -1,0 +1,135 @@
+#include <pebble.h>
+
+#include "../settings.h"
+#include "font_style.h"
+
+#define FONT_STYLE_COUNT 5
+
+static const uint32_t s_aux[FONT_STYLE_COUNT] = {
+    RESOURCE_ID_FONT_AUX_SQUARE_36,
+    RESOURCE_ID_FONT_AUX_SOFT_36,
+    RESOURCE_ID_FONT_AUX_ROUND_36,
+    RESOURCE_ID_FONT_AUX_DISC_36,
+    RESOURCE_ID_FONT_AUX_CIRCLE_36,
+};
+
+static const uint32_t s_aux_tilt[FONT_STYLE_COUNT] = {
+    RESOURCE_ID_FONT_AUX_TILT_SQUARE_14,
+    RESOURCE_ID_FONT_AUX_TILT_SOFT_14,
+    RESOURCE_ID_FONT_AUX_TILT_ROUND_14,
+    RESOURCE_ID_FONT_AUX_TILT_DISC_14,
+    RESOURCE_ID_FONT_AUX_TILT_CIRCLE_14,
+};
+
+static const uint32_t s_month[FONT_STYLE_COUNT] = {
+    RESOURCE_ID_FONT_MONTH_SQUARE_25,
+    RESOURCE_ID_FONT_MONTH_SOFT_25,
+    RESOURCE_ID_FONT_MONTH_ROUND_25,
+    RESOURCE_ID_FONT_MONTH_DISC_25,
+    RESOURCE_ID_FONT_MONTH_CIRCLE_25,
+};
+
+static const uint32_t s_day[FONT_STYLE_COUNT] = {
+    RESOURCE_ID_FONT_DAY_SQUARE_22,
+    RESOURCE_ID_FONT_DAY_SOFT_22,
+    RESOURCE_ID_FONT_DAY_ROUND_22,
+    RESOURCE_ID_FONT_DAY_DISC_22,
+    RESOURCE_ID_FONT_DAY_CIRCLE_22,
+};
+
+static const uint32_t s_clock[FONT_STYLE_COUNT][10] = {
+    {
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_0,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_1,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_2,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_3,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_4,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_5,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_6,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_7,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_8,
+        RESOURCE_ID_CLOCK_DIGIT_SQUARE_9,
+    },
+    {
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_0,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_1,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_2,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_3,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_4,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_5,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_6,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_7,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_8,
+        RESOURCE_ID_CLOCK_DIGIT_SOFT_9,
+    },
+    {
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_0,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_1,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_2,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_3,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_4,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_5,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_6,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_7,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_8,
+        RESOURCE_ID_CLOCK_DIGIT_ROUND_9,
+    },
+    {
+        RESOURCE_ID_CLOCK_DIGIT_DISC_0,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_1,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_2,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_3,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_4,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_5,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_6,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_7,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_8,
+        RESOURCE_ID_CLOCK_DIGIT_DISC_9,
+    },
+    {
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_0,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_1,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_2,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_3,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_4,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_5,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_6,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_7,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_8,
+        RESOURCE_ID_CLOCK_DIGIT_CIRCLE_9,
+    },
+};
+
+static int font_index(void)
+{
+    return settings_font();
+}
+
+uint32_t font_style_aux(void)
+{
+    return s_aux[font_index()];
+}
+
+uint32_t font_style_aux_tilt(void)
+{
+    return s_aux_tilt[font_index()];
+}
+
+uint32_t font_style_month(void)
+{
+    return s_month[font_index()];
+}
+
+uint32_t font_style_day(void)
+{
+    return s_day[font_index()];
+}
+
+uint32_t font_style_clock_digit(int digit)
+{
+    if (digit < 0 || digit > 9)
+    {
+        return 0;
+    }
+    return s_clock[font_index()][digit];
+}

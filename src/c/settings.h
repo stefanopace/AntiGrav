@@ -30,6 +30,7 @@ void ag_settings_deinit(void);
 bool ag_settings_seconds_disable_on_quiet_time();
 bool ag_settings_seconds_reveal_on_flick_enabled();
 bool settings_right_wrist_enabled();
+int settings_font(void);
 SettingsLanguage settings_language();
 BarSource settings_left_bar_source();
 BarSource settings_right_bar_source();

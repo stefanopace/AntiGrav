@@ -2,6 +2,7 @@
 
 #include "../../models/date.h"
 #include "../../settings.h"
+#include "../font_style.h"
 #include "../layout.h"
 #include "date_digits.h"
 
@@ -30,9 +31,9 @@ static void apply_pair(int dec_slot, int uni_slot, const char *text);
 
 void date_digits_init(Layer *parent)
 {
-    s_month_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_MONTH_SQUARE_25));
-    s_tilt_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_AUX_TILT_SQUARE_14));
-    s_square_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_AUX_SQUARE_36));
+    s_month_font = fonts_load_custom_font(resource_get_handle(font_style_month()));
+    s_tilt_font = fonts_load_custom_font(resource_get_handle(font_style_aux_tilt()));
+    s_square_font = fonts_load_custom_font(resource_get_handle(font_style_aux()));
 
     for (int slot = 0; slot < DATE_DIGIT_COUNT; slot++)
     {

@@ -6,6 +6,7 @@ var clayConfig = require('./config');
 var clay = new Clay(clayConfig, require('./custom-clay'));
 clay.registerComponent(require('./tabs-component'));
 clay.registerComponent(require('./note-component'));
+clay.registerComponent(require('./font-slider-component'));
 
 var phoneBattery = null;
 var phoneBatteryListening = false;

@@ -28,6 +28,7 @@ typedef struct ClaySettings
     int model_phone_low_battery_threshold;
     bool model_hide_seconds_on_quiet_time;
     bool ui_right_wrist;
+    int ui_font;
     SettingsLanguage ui_language;
     BarSource ui_left_bar_source;
     BarSource ui_right_bar_source;
@@ -109,6 +110,7 @@ static void settings_save(void);
 static void apply_message(DictionaryIterator *iter);
 static void settings_update(DictionaryIterator *iter);
 static void assign_bool(DictionaryIterator *iter, const uint32_t *key, bool *dest);
+static void assign_font(DictionaryIterator *iter);
 static void assign_name(DictionaryIterator *iter, const uint32_t *key,
                         const SettingName *names, void *dest,
                         void (*assign)(void *dest, uint8_t value));
@@ -129,6 +131,15 @@ bool ag_settings_seconds_reveal_on_flick_enabled()
 bool settings_right_wrist_enabled()
 {
     return settings.ui_right_wrist;
+}
+
+int settings_font(void)
+{
+    if (settings.ui_font < 0 || settings.ui_font > 4)
+    {
+        return 0;
+    }
+    return settings.ui_font;
 }
 
 SettingsLanguage settings_language()
@@ -286,6 +297,7 @@ static void default_settings(void)
     settings.model_step_goal = 10000;
     settings.model_hide_seconds_on_quiet_time = false;
     settings.ui_right_wrist = false;
+    settings.ui_font = 2;
     settings.ui_language = EN;
     settings.ui_left_bar_source = BAR_SOURCE_WATCH_BATTERY;
     settings.ui_right_bar_source = BAR_SOURCE_WATCH_BATTERY;
@@ -313,6 +325,7 @@ static void apply_message(DictionaryIterator *iter)
 static void settings_update(DictionaryIterator *iter)
 {
     assign_bool(iter, &MESSAGE_KEY_RightWrist, &settings.ui_right_wrist);
+    assign_font(iter);
     assign_name(iter, &MESSAGE_KEY_Language, s_language_names, &settings.ui_language, assign_enum);
     assign_name(iter, &MESSAGE_KEY_LeftBarSource, s_left_bar_sources, &settings.ui_left_bar_source, assign_enum);
     assign_name(iter, &MESSAGE_KEY_RightBarSource, s_left_bar_sources, &settings.ui_right_bar_source, assign_enum);
@@ -342,6 +355,26 @@ static void settings_update(DictionaryIterator *iter)
     assign_positive_int(iter, &MESSAGE_KEY_StepGoal, &settings.model_step_goal);
 
     settings_save();
+}
+
+static void assign_font(DictionaryIterator *iter)
+{
+    Tuple *tuple = dict_find(iter, MESSAGE_KEY_Font);
+    if (!tuple)
+    {
+        return;
+    }
+
+    int value = (int)tuple->value->int32;
+    if (value < 0)
+    {
+        value = 0;
+    }
+    else if (value > 4)
+    {
+        value = 4;
+    }
+    settings.ui_font = value;
 }
 
 static void assign_bool(DictionaryIterator *iter, const uint32_t *key, bool *dest)

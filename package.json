@@ -27,6 +27,7 @@
     ],
     "messageKeys": [
       "RightWrist",
+      "Font",
       "Language",
       "LeftBarSource",
       "RightBarSource",
@@ -147,6 +148,342 @@
           "type": "font",
           "name": "FONT_MONTH_SQUARE_25",
           "file": "fonts/month_square_25.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_0",
+          "file": "images/clock_soft/48.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_1",
+          "file": "images/clock_soft/49.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_2",
+          "file": "images/clock_soft/50.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_3",
+          "file": "images/clock_soft/51.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_4",
+          "file": "images/clock_soft/52.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_5",
+          "file": "images/clock_soft/53.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_6",
+          "file": "images/clock_soft/54.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_7",
+          "file": "images/clock_soft/55.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_8",
+          "file": "images/clock_soft/56.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SOFT_9",
+          "file": "images/clock_soft/57.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_SOFT_36",
+          "file": "fonts/aux_soft_36.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_TILT_SOFT_14",
+          "file": "fonts/aux_tilt_soft_14.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_DAY_SOFT_22",
+          "file": "fonts/day_soft_22.ttf",
+          "characterRegex": "[A-Z]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_MONTH_SOFT_25",
+          "file": "fonts/month_soft_25.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_0",
+          "file": "images/clock_round/48.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_1",
+          "file": "images/clock_round/49.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_2",
+          "file": "images/clock_round/50.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_3",
+          "file": "images/clock_round/51.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_4",
+          "file": "images/clock_round/52.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_5",
+          "file": "images/clock_round/53.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_6",
+          "file": "images/clock_round/54.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_7",
+          "file": "images/clock_round/55.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_8",
+          "file": "images/clock_round/56.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_ROUND_9",
+          "file": "images/clock_round/57.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_ROUND_36",
+          "file": "fonts/aux_round_36.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_TILT_ROUND_14",
+          "file": "fonts/aux_tilt_round_14.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_DAY_ROUND_22",
+          "file": "fonts/day_round_22.ttf",
+          "characterRegex": "[A-Z]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_MONTH_ROUND_25",
+          "file": "fonts/month_round_25.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_0",
+          "file": "images/clock_disc/48.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_1",
+          "file": "images/clock_disc/49.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_2",
+          "file": "images/clock_disc/50.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_3",
+          "file": "images/clock_disc/51.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_4",
+          "file": "images/clock_disc/52.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_5",
+          "file": "images/clock_disc/53.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_6",
+          "file": "images/clock_disc/54.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_7",
+          "file": "images/clock_disc/55.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_8",
+          "file": "images/clock_disc/56.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_DISC_9",
+          "file": "images/clock_disc/57.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_DISC_36",
+          "file": "fonts/aux_disc_36.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_TILT_DISC_14",
+          "file": "fonts/aux_tilt_disc_14.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_DAY_DISC_22",
+          "file": "fonts/day_disc_22.ttf",
+          "characterRegex": "[A-Z]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_MONTH_DISC_25",
+          "file": "fonts/month_disc_25.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_0",
+          "file": "images/clock_circle/48.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_1",
+          "file": "images/clock_circle/49.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_2",
+          "file": "images/clock_circle/50.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_3",
+          "file": "images/clock_circle/51.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_4",
+          "file": "images/clock_circle/52.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_5",
+          "file": "images/clock_circle/53.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_6",
+          "file": "images/clock_circle/54.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_7",
+          "file": "images/clock_circle/55.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_8",
+          "file": "images/clock_circle/56.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_CIRCLE_9",
+          "file": "images/clock_circle/57.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_CIRCLE_36",
+          "file": "fonts/aux_circle_36.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_TILT_CIRCLE_14",
+          "file": "fonts/aux_tilt_circle_14.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_DAY_CIRCLE_22",
+          "file": "fonts/day_circle_22.ttf",
+          "characterRegex": "[A-Z]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_MONTH_CIRCLE_25",
+          "file": "fonts/month_circle_25.ttf",
           "characterRegex": "[0-9]"
         }
       ]

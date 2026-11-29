@@ -59,6 +59,16 @@ module.exports = [
       "label": "Right wrist",
       "description": "ⓘ Uses the mirrored layout.",
       "defaultValue": false
+    },
+    {
+      "type": "heading",
+      "defaultValue": "Font",
+      "size": "3"
+    },
+    {
+      "type": "font-slider",
+      "messageKey": "Font",
+      "defaultValue": 2
     }
   ]),
   groupedSection("time-date", [
