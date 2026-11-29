@@ -38,6 +38,8 @@
       "MonthLeadingZero",
       "ShowOnTapDuration",
       "ShowSecondsOnTapCount",
+      "HideSecondsOnTapCount",
+      "SecondsStartActive",
       "HideSecondsOnLowBattery",
       "LowBatteryThreshold",
       "StepGoal",

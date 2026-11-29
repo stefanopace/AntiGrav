@@ -22,6 +22,8 @@ typedef struct ClaySettings
     int model_low_battery_threshold;
     bool model_hide_seconds_on_low_battery;
     int model_show_seconds_tap_count;
+    int model_hide_seconds_tap_count;
+    bool model_seconds_start_active;
     int model_step_goal;
     int model_phone_low_battery_threshold;
     bool model_hide_seconds_on_quiet_time;
@@ -58,7 +60,7 @@ typedef struct
 } SettingName;
 
 static const SettingName s_tap_duration_names[] = {
-    {"Disabled", 0},
+    {"Infinite", 0},
     {"5", 5},
     {"10", 10},
     {"30", 30},
@@ -124,7 +126,17 @@ bool ag_settings_month_leading_zero_enabled()
 
 int ag_settings_get_seconds_show_on_tap_duration()
 {
-    return settings.model_seconds_show_on_tap_duration;
+    return settings.model_seconds_show_on_tap_duration + 1;
+}
+
+bool ag_settings_seconds_infinite()
+{
+    return settings.model_seconds_show_on_tap_duration == 0;
+}
+
+bool ag_settings_seconds_start_active()
+{
+    return settings.model_seconds_start_active;
 }
 
 bool ag_settings_hide_seconds_on_low_battery()
@@ -154,7 +166,17 @@ int ag_settings_get_step_goal()
 
 int ag_settings_get_show_seconds_tap_count()
 {
-    return settings.model_show_seconds_tap_count;
+    int count = settings.model_show_seconds_tap_count;
+    if (count < 1 || count > 4)
+    {
+        return 1;
+    }
+    return count;
+}
+
+int ag_settings_get_hide_seconds_tap_count()
+{
+    return settings.model_hide_seconds_tap_count;
 }
 
 void ag_settings_init(void (*reset)(void))
@@ -197,6 +219,8 @@ static void default_settings(void)
     settings.model_phone_low_battery_threshold = 30;
     settings.model_hide_seconds_on_low_battery = false;
     settings.model_show_seconds_tap_count = 1;
+    settings.model_hide_seconds_tap_count = 0;
+    settings.model_seconds_start_active = false;
     settings.model_step_goal = 10000;
     settings.model_hide_seconds_on_quiet_time = false;
 }
@@ -231,6 +255,9 @@ static void settings_update(DictionaryIterator *iter)
 
     assign_name(iter, &MESSAGE_KEY_ShowSecondsOnTapCount, s_tap_count_names,
                 &settings.model_show_seconds_tap_count, assign_int);
+    assign_name(iter, &MESSAGE_KEY_HideSecondsOnTapCount, s_tap_count_names,
+                &settings.model_hide_seconds_tap_count, assign_int);
+    assign_bool(iter, &MESSAGE_KEY_SecondsStartActive, &settings.model_seconds_start_active);
 
     assign_positive_int(iter, &MESSAGE_KEY_LowBatteryThreshold, &settings.model_low_battery_threshold);
     assign_positive_int(iter, &MESSAGE_KEY_PhoneLowBatteryThreshold, &settings.model_phone_low_battery_threshold);
