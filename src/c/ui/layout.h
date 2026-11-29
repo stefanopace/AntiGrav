@@ -38,4 +38,32 @@
 #define AUX_MIN_DEC_RIGHT_X 11
 #define AUX_MIN_UNI_RIGHT_X 11
 
+/* Day name, one layer per letter. The first letter shares the auxiliary
+   minute-tens Y. The next letters leave DAY_LETTER_GAP pixels of space.
+   RIGHT_X is the right-wrist horizontal position. */
+#define DAY_LETTER_WIDTH 16
+#define DAY_LETTER_HEIGHT 22
+#define DAY_LETTER_GAP 5
+#define DAY_X 147
+#define DAY_RIGHT_X 37
+#define DAY_LETTER_0_Y AUX_MIN_DEC_Y
+#define DAY_LETTER_1_Y (DAY_LETTER_0_Y + DAY_LETTER_HEIGHT + DAY_LETTER_GAP)
+#define DAY_LETTER_2_Y (DAY_LETTER_1_Y + DAY_LETTER_HEIGHT + DAY_LETTER_GAP)
+
+/* Numeric date under the day name and the auxiliary clock.
+   Month digits share the day-name X. Day digits share the auxiliary X.
+   RIGHT_X follows those columns. Y is shared by both wrists. */
+#define DATE_MONTH_WIDTH 16
+#define DATE_MONTH_HEIGHT 25
+#define DATE_DIGIT_GAP 4
+#define DATE_ROW_Y 163
+#define DATE_MONTH_X DAY_X
+#define DATE_MONTH_RIGHT_X DAY_RIGHT_X
+#define DATE_MONTH_DEC_Y DATE_ROW_Y
+#define DATE_MONTH_UNI_Y (DATE_MONTH_DEC_Y + DATE_MONTH_HEIGHT + DATE_DIGIT_GAP)
+#define DATE_DAY_X AUX_HOUR_DEC_X
+#define DATE_DAY_RIGHT_X AUX_HOUR_DEC_RIGHT_X
+#define DATE_DAY_DEC_Y DATE_ROW_Y
+#define DATE_DAY_UNI_Y (DATE_DAY_DEC_Y + AUX_TILT_HEIGHT + DATE_DIGIT_GAP)
+
 Layer *layout_parent_layer(void);

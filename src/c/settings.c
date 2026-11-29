@@ -28,6 +28,7 @@ typedef struct ClaySettings
     int model_phone_low_battery_threshold;
     bool model_hide_seconds_on_quiet_time;
     bool ui_right_wrist;
+    SettingsLanguage ui_language;
 } ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= PERSIST_DATA_MAX_LENGTH, "ClaySettings exceeds persist limit");
@@ -60,6 +61,17 @@ typedef struct
     uint8_t value;
 } SettingName;
 
+static const SettingName s_language_names[] = {
+    {"IT", IT},
+    {"EN", EN},
+    {"ES", ES},
+    {"FR", FR},
+    {"PT", PT},
+    {"ID", ID},
+    {"TL", TL},
+    {NULL, 0},
+};
+
 static const SettingName s_tap_duration_names[] = {
     {"Infinite", 0},
     {"5", 5},
@@ -87,6 +99,7 @@ static void assign_bool(DictionaryIterator *iter, const uint32_t *key, bool *des
 static void assign_name(DictionaryIterator *iter, const uint32_t *key,
                         const SettingName *names, void *dest,
                         void (*assign)(void *dest, uint8_t value));
+static void assign_enum(void *dest, uint8_t value);
 static void assign_int(void *dest, uint8_t value);
 static void assign_positive_int(DictionaryIterator *iter, const uint32_t *key, int *dest);
 
@@ -103,6 +116,11 @@ bool ag_settings_seconds_reveal_on_flick_enabled()
 bool settings_right_wrist_enabled()
 {
     return settings.ui_right_wrist;
+}
+
+SettingsLanguage settings_language()
+{
+    return settings.ui_language;
 }
 
 bool ag_settings_hours_leading_zero_enabled()
@@ -230,6 +248,7 @@ static void default_settings(void)
     settings.model_step_goal = 10000;
     settings.model_hide_seconds_on_quiet_time = false;
     settings.ui_right_wrist = false;
+    settings.ui_language = EN;
 }
 
 static void settings_save(void)
@@ -251,6 +270,7 @@ static void apply_message(DictionaryIterator *iter)
 static void settings_update(DictionaryIterator *iter)
 {
     assign_bool(iter, &MESSAGE_KEY_RightWrist, &settings.ui_right_wrist);
+    assign_name(iter, &MESSAGE_KEY_Language, s_language_names, &settings.ui_language, assign_enum);
     assign_bool(iter, &MESSAGE_KEY_HideSecondsOnQuietTime, &settings.model_hide_seconds_on_quiet_time);
     assign_bool(iter, &MESSAGE_KEY_HoursLeadingZero, &settings.model_hours_leading_zero_enabled);
     assign_bool(iter, &MESSAGE_KEY_MinutesLeadingZero, &settings.model_minutes_leading_zero_enabled);
@@ -303,6 +323,11 @@ static void assign_name(DictionaryIterator *iter, const uint32_t *key,
             return;
         }
     }
+}
+
+static void assign_enum(void *dest, uint8_t value)
+{
+    *(uint8_t *)dest = value;
 }
 
 static void assign_int(void *dest, uint8_t value)

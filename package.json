@@ -27,6 +27,7 @@
     ],
     "messageKeys": [
       "RightWrist",
+      "Language",
       "HideSecondsOnQuietTime",
       "HoursLeadingZero",
       "MinutesLeadingZero",
@@ -117,6 +118,18 @@
           "type": "font",
           "name": "FONT_AUX_TILT_SQUARE_14",
           "file": "fonts/aux_tilt_square_14.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_DAY_SQUARE_22",
+          "file": "fonts/day_square_22.ttf",
+          "characterRegex": "[A-Z]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_MONTH_SQUARE_25",
+          "file": "fonts/month_square_25.ttf",
           "characterRegex": "[0-9]"
         }
       ]

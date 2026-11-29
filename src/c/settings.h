@@ -1,11 +1,28 @@
 #pragma once
 #include <pebble.h>
 
+typedef enum
+{
+    IT = 0,
+    EN = 1,
+    ES = 2,
+    FR = 3,
+    PT = 4,
+    ID = 5,
+    DE = 6,
+    NL = 7,
+    SV = 8,
+    NB = 9,
+    TL = 10,
+    DA = 11
+} SettingsLanguage;
+
 void ag_settings_init(void (*reset)(void));
 void ag_settings_deinit(void);
 bool ag_settings_seconds_disable_on_quiet_time();
 bool ag_settings_seconds_reveal_on_flick_enabled();
 bool settings_right_wrist_enabled();
+SettingsLanguage settings_language();
 bool ag_settings_hours_leading_zero_enabled();
 bool ag_settings_minutes_leading_zero_enabled();
 bool ag_settings_seconds_leading_zero_enabled();

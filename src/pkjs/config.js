@@ -67,6 +67,21 @@ module.exports = [
       "size": "3"
     },
     {
+      "type": "select",
+      "messageKey": "Language",
+      "label": "Language",
+      "defaultValue": "EN",
+      "options": [
+        { "label": "English", "value": "EN" },
+        { "label": "Español", "value": "ES" },
+        { "label": "Français", "value": "FR" },
+        { "label": "Português", "value": "PT" },
+        { "label": "Italiano", "value": "IT" },
+        { "label": "Bahasa Indonesia", "value": "ID" },
+        { "label": "Tagalog", "value": "TL" }
+      ]
+    },
+    {
       "type": "heading",
       "defaultValue": "Leading zeros",
       "size": "4"

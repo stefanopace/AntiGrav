@@ -5,7 +5,7 @@
 #include "date.h"
 #include "tick.h"
 
-#define DATE_MAX_SUBSCRIPTION 1
+#define DATE_MAX_SUBSCRIPTION 2
 
 static SubSlot s_slots[DATE_MAX_SUBSCRIPTION];
 static DateState s_state;
