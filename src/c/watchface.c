@@ -3,6 +3,7 @@
 #include "models/unobstructed.h"
 #include "settings.h"
 #include "models/phone_battery.h"
+#include "ui/clock/aux_clock.h"
 #include "ui/clock/big_clock.h"
 #include "ui/layout.h"
 
@@ -45,6 +46,7 @@ static void main_window_load(Window *window)
 
   window_set_background_color(window, GColorBlack);
   big_clock_init(layout_parent_layer());
+  aux_clock_init(layout_parent_layer());
 
   ag_phone_battery_request();
 }
@@ -53,6 +55,7 @@ static void main_window_unload(Window *window)
 {
   (void)window;
 
+  aux_clock_deinit();
   big_clock_deinit();
   ag_unobstructed_deinit();
   ag_phone_battery_deinit();

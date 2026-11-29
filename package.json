@@ -11,7 +11,7 @@
     "@rebble/clay": "1.1.0"
   },
   "pebble": {
-    "displayName": "Aux",
+    "displayName": "AUX",
     "uuid": "650d9e9d-3883-4954-a118-a11ef845e600",
     "sdkVersion": "3",
     "enableMultiJS": true,
@@ -106,6 +106,18 @@
           "name": "CLOCK_DIGIT_SQUARE_9",
           "file": "images/clock_square/57.png",
           "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_SQUARE_36",
+          "file": "fonts/aux_square_36.ttf",
+          "characterRegex": "[0-9]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_AUX_TILT_SQUARE_14",
+          "file": "fonts/aux_tilt_square_14.ttf",
+          "characterRegex": "[0-9]"
         }
       ]
     }
