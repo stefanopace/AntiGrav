@@ -27,6 +27,7 @@ typedef struct ClaySettings
     int model_step_goal;
     int model_phone_low_battery_threshold;
     bool model_hide_seconds_on_quiet_time;
+    bool ui_right_wrist;
 } ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= PERSIST_DATA_MAX_LENGTH, "ClaySettings exceeds persist limit");
@@ -97,6 +98,11 @@ bool ag_settings_seconds_disable_on_quiet_time()
 bool ag_settings_seconds_reveal_on_flick_enabled()
 {
     return settings.model_show_seconds_tap_count != 0;
+}
+
+bool settings_right_wrist_enabled()
+{
+    return settings.ui_right_wrist;
 }
 
 bool ag_settings_hours_leading_zero_enabled()
@@ -223,6 +229,7 @@ static void default_settings(void)
     settings.model_seconds_start_active = false;
     settings.model_step_goal = 10000;
     settings.model_hide_seconds_on_quiet_time = false;
+    settings.ui_right_wrist = false;
 }
 
 static void settings_save(void)
@@ -243,6 +250,7 @@ static void apply_message(DictionaryIterator *iter)
 
 static void settings_update(DictionaryIterator *iter)
 {
+    assign_bool(iter, &MESSAGE_KEY_RightWrist, &settings.ui_right_wrist);
     assign_bool(iter, &MESSAGE_KEY_HideSecondsOnQuietTime, &settings.model_hide_seconds_on_quiet_time);
     assign_bool(iter, &MESSAGE_KEY_HoursLeadingZero, &settings.model_hours_leading_zero_enabled);
     assign_bool(iter, &MESSAGE_KEY_MinutesLeadingZero, &settings.model_minutes_leading_zero_enabled);

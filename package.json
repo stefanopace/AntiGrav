@@ -1,5 +1,5 @@
 {
-  "name": "antigrav-framework",
+  "name": "aux",
   "author": "StefanoPace",
   "version": "0.0.1",
   "license": "MIT",
@@ -11,16 +11,12 @@
     "@rebble/clay": "1.1.0"
   },
   "pebble": {
-    "displayName": "AntiGrav Framework",
-    "uuid": "bc59361a-b997-464e-9a96-61e5de865e72",
+    "displayName": "Aux",
+    "uuid": "650d9e9d-3883-4954-a118-a11ef845e600",
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [
-      "basalt",
-      "diorite",
-      "emery",
-      "flint",
-      "gabbro"
+      "emery"
     ],
     "watchapp": {
       "watchface": true
@@ -30,6 +26,7 @@
       "health"
     ],
     "messageKeys": [
+      "RightWrist",
       "HideSecondsOnQuietTime",
       "HoursLeadingZero",
       "MinutesLeadingZero",
@@ -49,7 +46,68 @@
       "PhoneLowBatteryThreshold"
     ],
     "resources": {
-      "media": []
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_0",
+          "file": "images/clock_square/48.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_1",
+          "file": "images/clock_square/49.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_2",
+          "file": "images/clock_square/50.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_3",
+          "file": "images/clock_square/51.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_4",
+          "file": "images/clock_square/52.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_5",
+          "file": "images/clock_square/53.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_6",
+          "file": "images/clock_square/54.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_7",
+          "file": "images/clock_square/55.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_8",
+          "file": "images/clock_square/56.png",
+          "memoryFormat": "1BitPalette"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOCK_DIGIT_SQUARE_9",
+          "file": "images/clock_square/57.png",
+          "memoryFormat": "1BitPalette"
+        }
+      ]
     }
   }
 }

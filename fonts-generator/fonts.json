@@ -1,12 +1,24 @@
 {
     "fonts": [
         {
-            "name": "dummy1",
-            "order": "012"
+            "name": "clock_square",
+            "order": "0123456789"
         },
         {
-            "name": "dummy2",
-            "order": "345"
+            "name": "aux_square",
+            "order": "0123456789"
+        },
+        {
+            "name": "month_square",
+            "order": "0123456789"
+        },
+        {
+            "name": "aux_tilt_square",
+            "order": "0123456789"
+        },
+        {
+            "name": "day_square",
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         }
     ]
 }

@@ -26,7 +26,7 @@ function groupedSection(group, items) {
 module.exports = [
   {
     "type": "heading",
-    "defaultValue": "AntiGrav Framework",
+    "defaultValue": "Aux",
     "size": "1"
   },
 
@@ -40,11 +40,26 @@ module.exports = [
     "id": "settings-tabs",
     "defaultValue": "time-date",
     "options": [
+      { "label": "Style", "value": "style" },
       { "label": "Date & Time", "value": "time-date" },
       { "label": "Behaviors", "value": "behaviours" }
     ]
   },
 
+  groupedSection("style", [
+    {
+      "type": "heading",
+      "defaultValue": "Wrist",
+      "size": "3"
+    },
+    {
+      "type": "toggle",
+      "messageKey": "RightWrist",
+      "label": "Right wrist",
+      "description": "ⓘ Uses the mirrored layout.",
+      "defaultValue": false
+    }
+  ]),
   groupedSection("time-date", [
     {
       "type": "heading",

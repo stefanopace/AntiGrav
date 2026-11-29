@@ -5,6 +5,7 @@ void ag_settings_init(void (*reset)(void));
 void ag_settings_deinit(void);
 bool ag_settings_seconds_disable_on_quiet_time();
 bool ag_settings_seconds_reveal_on_flick_enabled();
+bool settings_right_wrist_enabled();
 bool ag_settings_hours_leading_zero_enabled();
 bool ag_settings_minutes_leading_zero_enabled();
 bool ag_settings_seconds_leading_zero_enabled();
