@@ -28,6 +28,8 @@
     "messageKeys": [
       "RightWrist",
       "Language",
+      "LeftBarSource",
+      "RightBarSource",
       "HideSecondsOnQuietTime",
       "HoursLeadingZero",
       "MinutesLeadingZero",

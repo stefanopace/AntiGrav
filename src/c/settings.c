@@ -29,6 +29,8 @@ typedef struct ClaySettings
     bool model_hide_seconds_on_quiet_time;
     bool ui_right_wrist;
     SettingsLanguage ui_language;
+    BarSource ui_left_bar_source;
+    BarSource ui_right_bar_source;
 } ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= PERSIST_DATA_MAX_LENGTH, "ClaySettings exceeds persist limit");
@@ -60,6 +62,14 @@ typedef struct
     const char *name;
     uint8_t value;
 } SettingName;
+
+static const SettingName s_left_bar_sources[] = {
+    {"WatchBattery", BAR_SOURCE_WATCH_BATTERY},
+    {"PhoneBattery", BAR_SOURCE_PHONE_BATTERY},
+    {"StepGoal", BAR_SOURCE_STEPS},
+    {"Seconds", BAR_SOURCE_SECONDS},
+    {NULL, 0},
+};
 
 static const SettingName s_language_names[] = {
     {"IT", IT},
@@ -121,6 +131,16 @@ bool settings_right_wrist_enabled()
 SettingsLanguage settings_language()
 {
     return settings.ui_language;
+}
+
+BarSource settings_left_bar_source()
+{
+    return settings.ui_left_bar_source;
+}
+
+BarSource settings_right_bar_source()
+{
+    return settings.ui_right_bar_source;
 }
 
 bool ag_settings_hours_leading_zero_enabled()
@@ -249,6 +269,8 @@ static void default_settings(void)
     settings.model_hide_seconds_on_quiet_time = false;
     settings.ui_right_wrist = false;
     settings.ui_language = EN;
+    settings.ui_left_bar_source = BAR_SOURCE_WATCH_BATTERY;
+    settings.ui_right_bar_source = BAR_SOURCE_WATCH_BATTERY;
 }
 
 static void settings_save(void)
@@ -271,6 +293,8 @@ static void settings_update(DictionaryIterator *iter)
 {
     assign_bool(iter, &MESSAGE_KEY_RightWrist, &settings.ui_right_wrist);
     assign_name(iter, &MESSAGE_KEY_Language, s_language_names, &settings.ui_language, assign_enum);
+    assign_name(iter, &MESSAGE_KEY_LeftBarSource, s_left_bar_sources, &settings.ui_left_bar_source, assign_enum);
+    assign_name(iter, &MESSAGE_KEY_RightBarSource, s_left_bar_sources, &settings.ui_right_bar_source, assign_enum);
     assign_bool(iter, &MESSAGE_KEY_HideSecondsOnQuietTime, &settings.model_hide_seconds_on_quiet_time);
     assign_bool(iter, &MESSAGE_KEY_HoursLeadingZero, &settings.model_hours_leading_zero_enabled);
     assign_bool(iter, &MESSAGE_KEY_MinutesLeadingZero, &settings.model_minutes_leading_zero_enabled);

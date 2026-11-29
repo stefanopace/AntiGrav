@@ -1,0 +1,30 @@
+#include <pebble.h>
+
+#include "../../settings.h"
+#include "../layout.h"
+#include "left_bar.h"
+#include "solid_bar.h"
+
+static SolidBar *s_bar;
+
+static GRect left_bar_frame(void);
+
+void left_bar_init(Layer *parent)
+{
+    s_bar = solid_bar_create(parent, left_bar_frame(), settings_left_bar_source());
+}
+
+void left_bar_deinit(void)
+{
+    solid_bar_destroy(s_bar);
+    s_bar = NULL;
+}
+
+static GRect left_bar_frame(void)
+{
+    const bool right = settings_right_wrist_enabled();
+    return GRect(right ? LEFT_BAR_RIGHT_X : LEFT_BAR_X,
+                 LEFT_BAR_Y,
+                 LEFT_BAR_WIDTH,
+                 LEFT_BAR_HEIGHT);
+}

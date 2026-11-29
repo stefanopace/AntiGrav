@@ -17,12 +17,22 @@ typedef enum
     DA = 11
 } SettingsLanguage;
 
+typedef enum
+{
+    BAR_SOURCE_WATCH_BATTERY = 0,
+    BAR_SOURCE_PHONE_BATTERY = 1,
+    BAR_SOURCE_STEPS = 2,
+    BAR_SOURCE_SECONDS = 3,
+} BarSource;
+
 void ag_settings_init(void (*reset)(void));
 void ag_settings_deinit(void);
 bool ag_settings_seconds_disable_on_quiet_time();
 bool ag_settings_seconds_reveal_on_flick_enabled();
 bool settings_right_wrist_enabled();
 SettingsLanguage settings_language();
+BarSource settings_left_bar_source();
+BarSource settings_right_bar_source();
 bool ag_settings_hours_leading_zero_enabled();
 bool ag_settings_minutes_leading_zero_enabled();
 bool ag_settings_seconds_leading_zero_enabled();

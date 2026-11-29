@@ -3,3 +3,5 @@ sfumature centrali
 flint
 complications
 tutte le lingue con gli accenti
+unobstructed
+min/max temperature

@@ -42,6 +42,7 @@ module.exports = [
     "options": [
       { "label": "Style", "value": "style" },
       { "label": "Date & Time", "value": "time-date" },
+      { "label": "Complications", "value": "complications" },
       { "label": "Behaviors", "value": "behaviours" }
     ]
   },
@@ -127,6 +128,43 @@ module.exports = [
       "messageKey": "SecondsLeadingZero",
       "label": "Seconds",
       "defaultValue": true
+    }
+  ]),
+
+  groupedSection("complications", [
+    {
+      "type": "heading",
+      "defaultValue": "Left bar",
+      "size": "3"
+    },
+    {
+      "type": "select",
+      "messageKey": "LeftBarSource",
+      "label": "Source",
+      "defaultValue": "WatchBattery",
+      "options": [
+        { "label": "Watch battery", "value": "WatchBattery" },
+        { "label": "Phone battery", "value": "PhoneBattery" },
+        { "label": "Step goal", "value": "StepGoal" },
+        { "label": "Seconds", "value": "Seconds" }
+      ]
+    },
+    {
+      "type": "heading",
+      "defaultValue": "Right bar",
+      "size": "3"
+    },
+    {
+      "type": "select",
+      "messageKey": "RightBarSource",
+      "label": "Source",
+      "defaultValue": "WatchBattery",
+      "options": [
+        { "label": "Watch battery", "value": "WatchBattery" },
+        { "label": "Phone battery", "value": "PhoneBattery" },
+        { "label": "Step goal", "value": "StepGoal" },
+        { "label": "Seconds", "value": "Seconds" }
+      ]
     }
   ]),
 

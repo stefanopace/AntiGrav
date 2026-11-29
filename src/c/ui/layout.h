@@ -66,4 +66,20 @@
 #define DATE_DAY_DEC_Y DATE_ROW_Y
 #define DATE_DAY_UNI_Y (DATE_DAY_DEC_Y + AUX_TILT_HEIGHT + DATE_DIGIT_GAP)
 
+/* Left bar. The box runs from (X, Y) to (X + WIDTH, Y + HEIGHT).
+   RIGHT_X is the right-wrist horizontal position. Y is shared. */
+#define LEFT_BAR_X 147
+#define LEFT_BAR_Y 31
+#define LEFT_BAR_WIDTH 6
+#define LEFT_BAR_HEIGHT 34
+#define LEFT_BAR_RIGHT_X 37
+
+/* Right bar. Same box as the left bar, one gap further right. */
+#define BAR_GAP 4
+#define RIGHT_BAR_X (LEFT_BAR_X + LEFT_BAR_WIDTH + BAR_GAP)
+#define RIGHT_BAR_Y LEFT_BAR_Y
+#define RIGHT_BAR_WIDTH LEFT_BAR_WIDTH
+#define RIGHT_BAR_HEIGHT LEFT_BAR_HEIGHT
+#define RIGHT_BAR_RIGHT_X (LEFT_BAR_RIGHT_X + LEFT_BAR_WIDTH + BAR_GAP)
+
 Layer *layout_parent_layer(void);
