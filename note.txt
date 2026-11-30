@@ -1,5 +1,5 @@
 - [x] altri font
-sfumature centrali
+- [x] sfumature centrali
 - [x] complications
 tutte le lingue con gli accenti
 unobstructed
