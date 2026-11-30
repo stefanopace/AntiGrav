@@ -14,12 +14,14 @@
 #include "ui/layout.h"
 
 static Window *s_main_window;
+static int s_unobstructed_subscription = -1;
 
 static void init();
 static void deinit();
 static void main_window_load(Window *window);
 static void main_window_unload(Window *window);
 static void reset();
+static void on_unobstructed(const UnobstructedState *state);
 
 int main(void)
 {
@@ -51,13 +53,14 @@ static void main_window_load(Window *window)
   ag_unobstructed_init(window);
 
   colors_init(window);
-  big_clock_init(layout_parent_layer());
+  big_clock_init(layout_parent_layer(), ag_unobstructed_fixed_layer());
   aux_clock_init(layout_parent_layer());
   day_name_init(layout_parent_layer());
   date_digits_init(layout_parent_layer());
   left_bar_init(layout_parent_layer());
   right_bar_init(layout_parent_layer());
   status_box_init(layout_parent_layer());
+  s_unobstructed_subscription = ag_unobstructed_subscribe(on_unobstructed);
 
   ag_phone_battery_request();
 }
@@ -66,6 +69,7 @@ static void main_window_unload(Window *window)
 {
   (void)window;
 
+  s_unobstructed_subscription = ag_unobstructed_unsubscribe(s_unobstructed_subscription);
   status_box_deinit();
   right_bar_deinit();
   left_bar_deinit();
@@ -76,6 +80,18 @@ static void main_window_unload(Window *window)
   ag_unobstructed_deinit();
   ag_phone_battery_deinit();
   ag_settings_deinit();
+}
+
+static void on_unobstructed(const UnobstructedState *state)
+{
+  bool compact = state->shift_y != 0;
+  big_clock_set_compact(compact);
+  aux_clock_set_compact(compact);
+  day_name_set_compact(compact);
+  date_digits_set_compact(compact);
+  left_bar_set_compact(compact);
+  right_bar_set_compact(compact);
+  status_box_set_compact(compact);
 }
 
 static void reset()

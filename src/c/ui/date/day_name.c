@@ -12,6 +12,7 @@
 static TextLayer *s_letter_layers[DAY_LETTER_COUNT];
 static char s_letter_text[DAY_LETTER_COUNT][2];
 static GFont s_font;
+static bool s_compact;
 static int s_date_subscription = -1;
 
 static TextLayer *create_letter_layer(Layer *parent, GRect frame, int index);
@@ -21,6 +22,7 @@ static void apply_day(const DateState *state);
 
 void day_name_init(Layer *parent)
 {
+    s_compact = false;
     s_font = fonts_load_custom_font(resource_get_handle(font_style_day()));
 
     for (int index = 0; index < DAY_LETTER_COUNT; index++)
@@ -47,6 +49,19 @@ void day_name_deinit(void)
     s_font = NULL;
 }
 
+void day_name_set_compact(bool compact)
+{
+    if (s_compact == compact)
+    {
+        return;
+    }
+    s_compact = compact;
+    for (int index = 0; index < DAY_LETTER_COUNT; index++)
+    {
+        layer_set_frame(text_layer_get_layer(s_letter_layers[index]), letter_frame(index));
+    }
+}
+
 static TextLayer *create_letter_layer(Layer *parent, GRect frame, int index)
 {
     TextLayer *layer = text_layer_create(frame);
@@ -61,6 +76,20 @@ static TextLayer *create_letter_layer(Layer *parent, GRect frame, int index)
 
 static int letter_y(int index)
 {
+    if (s_compact)
+    {
+        switch (index)
+        {
+        case 0:
+            return COMPACT_DAY_LETTER_0_Y;
+        case 1:
+            return COMPACT_DAY_LETTER_1_Y;
+        case 2:
+            return COMPACT_DAY_LETTER_2_Y;
+        default:
+            return COMPACT_DAY_LETTER_0_Y;
+        }
+    }
     switch (index)
     {
     case 0:

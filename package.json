@@ -53,6 +53,7 @@
       "SecondsLeadingZero",
       "DayLeadingZero",
       "MonthLeadingZero",
+      "PinPopupLarge",
       "ShowOnTapDuration",
       "ShowSecondsOnTapCount",
       "HideSecondsOnTapCount",

@@ -99,4 +99,42 @@
 #define STATUS_BOX_SEG_TL_X 2
 #define STATUS_BOX_SEG_TL_Y 2
 
+/* Compact layout while a timeline pin covers the bottom.
+   These are positions in the shifting layer. With the 53px banner drawn in
+   the mockup, the scroll places them on that drawing. */
+#define COMPACT_HOUR_Y 68
+#define COMPACT_HOUR_DEC_X 87
+#define COMPACT_HOUR_UNI_X 114
+#define COMPACT_HOUR_DEC_RIGHT_X 64
+#define COMPACT_HOUR_UNI_RIGHT_X 91
+
+#define COMPACT_AUX_HOUR_DEC_Y 68
+#define COMPACT_AUX_HOUR_UNI_Y 85
+#define COMPACT_AUX_MIN_DEC_Y 105
+#define COMPACT_AUX_MIN_UNI_Y 144
+#define COMPACT_DAY_DEC_Y 186
+#define COMPACT_DAY_UNI_Y 203
+
+#define COMPACT_DAY_LETTER_0_Y 68
+#define COMPACT_DAY_LETTER_1_Y 95
+#define COMPACT_DAY_LETTER_2_Y 122
+
+#define COMPACT_STATUS_X 11
+#define COMPACT_STATUS_Y 87
+#define COMPACT_STATUS_RIGHT_X 152
+#define COMPACT_LEFT_BAR_X 32
+#define COMPACT_LEFT_BAR_Y 69
+#define COMPACT_LEFT_BAR_RIGHT_X 173
+#define COMPACT_RIGHT_BAR_X 42
+#define COMPACT_RIGHT_BAR_Y 69
+#define COMPACT_RIGHT_BAR_RIGHT_X 183
+
+/* Minutes kept small sit in the minutes row with the same inset the small
+   hours have in the hours row, plus COMPACT_LOW_DROP. Complications follow. */
+#define COMPACT_ROW_DELTA (CLOCK_MIN_DEC_Y - CLOCK_HOUR_DEC_Y)
+#define COMPACT_LOW_DROP 4
+#define COMPACT_MINUTE_Y (COMPACT_HOUR_Y + COMPACT_ROW_DELTA + COMPACT_LOW_DROP)
+#define COMPACT_STATUS_LOW_Y (COMPACT_STATUS_Y + COMPACT_ROW_DELTA + COMPACT_LOW_DROP)
+#define COMPACT_BAR_LOW_Y (COMPACT_LEFT_BAR_Y + COMPACT_ROW_DELTA + COMPACT_LOW_DROP)
+
 Layer *layout_parent_layer(void);

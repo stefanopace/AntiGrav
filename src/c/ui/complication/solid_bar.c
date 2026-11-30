@@ -66,6 +66,15 @@ SolidBar *solid_bar_create(Layer *parent, GRect frame, BarSource source, ColorId
     return bar;
 }
 
+void solid_bar_set_frame(SolidBar *bar, GRect frame)
+{
+    if (bar == NULL || !bar->used || bar->layer == NULL)
+    {
+        return;
+    }
+    layer_set_frame(bar->layer, frame);
+}
+
 void solid_bar_destroy(SolidBar *bar)
 {
     if (bar == NULL || !bar->used)

@@ -41,6 +41,7 @@ static bool s_quiet_time_active;
 static int s_subscription = -1;
 static int s_bluetooth_subscription = -1;
 static int s_quiet_subscription = -1;
+static bool s_compact;
 
 static GRect status_box_frame(void);
 static void status_box_update(Layer *layer, GContext *ctx);
@@ -63,6 +64,7 @@ static void mark_dirty(void);
 
 void status_box_init(Layer *parent)
 {
+    s_compact = false;
     s_source = settings_status_box_source();
     s_value = 0;
     s_scale = 1;
@@ -110,9 +112,29 @@ void status_box_deinit(void)
     s_quiet_icon = NULL;
 }
 
+void status_box_set_compact(bool compact)
+{
+    if (s_compact == compact)
+    {
+        return;
+    }
+    s_compact = compact;
+    if (s_layer)
+    {
+        layer_set_frame(s_layer, status_box_frame());
+    }
+}
+
 static GRect status_box_frame(void)
 {
     const bool right = settings_right_wrist_enabled();
+    if (s_compact)
+    {
+        return GRect(right ? COMPACT_STATUS_RIGHT_X : COMPACT_STATUS_X,
+                     settings_pin_popup_large() == PIN_POPUP_LARGE_HOURS ? COMPACT_STATUS_LOW_Y : COMPACT_STATUS_Y,
+                     STATUS_BOX_WIDTH,
+                     STATUS_BOX_HEIGHT);
+    }
     return GRect(right ? STATUS_BOX_RIGHT_X : STATUS_BOX_X,
                  STATUS_BOX_Y,
                  STATUS_BOX_WIDTH,

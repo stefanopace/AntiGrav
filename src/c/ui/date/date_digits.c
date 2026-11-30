@@ -21,6 +21,7 @@ static char s_digit_text[DATE_DIGIT_COUNT][2];
 static GFont s_month_font;
 static GFont s_tilt_font;
 static GFont s_square_font;
+static bool s_compact;
 static int s_date_subscription = -1;
 
 static TextLayer *create_digit_layer(Layer *parent, GRect frame, GFont font, GColor color);
@@ -30,9 +31,11 @@ static GFont digit_font(int slot);
 static void split_two(const char *text, int *dec, int *uni, bool *dec_visible);
 static void apply_date(const DateState *state);
 static void apply_pair(int dec_slot, int uni_slot, const char *text);
+static void refresh_layout(void);
 
 void date_digits_init(Layer *parent)
 {
+    s_compact = false;
     s_month_font = fonts_load_custom_font(resource_get_handle(font_style_month()));
     s_tilt_font = fonts_load_custom_font(resource_get_handle(font_style_aux_tilt()));
     s_square_font = fonts_load_custom_font(resource_get_handle(font_style_aux()));
@@ -63,6 +66,16 @@ void date_digits_deinit(void)
     s_tilt_font = NULL;
     fonts_unload_custom_font(s_square_font);
     s_square_font = NULL;
+}
+
+void date_digits_set_compact(bool compact)
+{
+    if (s_compact == compact)
+    {
+        return;
+    }
+    s_compact = compact;
+    refresh_layout();
 }
 
 static GColor digit_color(int slot)
@@ -100,9 +113,14 @@ static GRect digit_frame(int slot)
     case DATE_MONTH_UNI:
         return GRect(right ? DATE_MONTH_RIGHT_X : DATE_MONTH_X, DATE_MONTH_UNI_Y, DATE_MONTH_WIDTH, DATE_MONTH_HEIGHT);
     case DATE_DAY_DEC:
-        return GRect(right ? DATE_DAY_RIGHT_X : DATE_DAY_X, DATE_DAY_DEC_Y, AUX_TILT_WIDTH, AUX_TILT_HEIGHT);
+        return GRect(right ? DATE_DAY_RIGHT_X : DATE_DAY_X,
+                     s_compact ? COMPACT_DAY_DEC_Y : DATE_DAY_DEC_Y,
+                     AUX_TILT_WIDTH, AUX_TILT_HEIGHT);
     case DATE_DAY_UNI:
-        return GRect(right ? DATE_DAY_RIGHT_X : DATE_DAY_X, DATE_DAY_UNI_Y, AUX_DIGIT_WIDTH, AUX_DIGIT_HEIGHT);
+        return GRect(right ? DATE_DAY_RIGHT_X : DATE_DAY_X,
+                     s_compact ? COMPACT_DAY_UNI_Y : DATE_DAY_UNI_Y,
+                     AUX_DIGIT_WIDTH,
+                     s_compact ? AUX_TILT_HEIGHT : AUX_DIGIT_HEIGHT);
     default:
         return GRectZero;
     }
@@ -118,9 +136,18 @@ static GFont digit_font(int slot)
     case DATE_DAY_DEC:
         return s_tilt_font;
     case DATE_DAY_UNI:
-        return s_square_font;
+        return s_compact ? s_tilt_font : s_square_font;
     default:
         return s_month_font;
+    }
+}
+
+static void refresh_layout(void)
+{
+    for (int slot = 0; slot < DATE_DIGIT_COUNT; slot++)
+    {
+        layer_set_frame(text_layer_get_layer(s_digit_layers[slot]), digit_frame(slot));
+        text_layer_set_font(s_digit_layers[slot], digit_font(slot));
     }
 }
 

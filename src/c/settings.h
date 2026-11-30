@@ -25,12 +25,19 @@ typedef enum
     BAR_SOURCE_SECONDS = 3,
 } BarSource;
 
+typedef enum
+{
+    PIN_POPUP_LARGE_MINUTES = 0,
+    PIN_POPUP_LARGE_HOURS = 1,
+} PinPopupLarge;
+
 void ag_settings_init(void (*reset)(void));
 void ag_settings_deinit(void);
 bool ag_settings_seconds_disable_on_quiet_time();
 bool ag_settings_seconds_reveal_on_flick_enabled();
 bool settings_right_wrist_enabled();
 int settings_font(void);
+PinPopupLarge settings_pin_popup_large(void);
 int settings_accent_color(void);
 int settings_accent_end_color(void);
 bool settings_invert_colors_enabled(void);

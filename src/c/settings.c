@@ -41,6 +41,7 @@ typedef struct ClaySettings
     BarSource ui_status_box_source;
     bool ui_status_box_bluetooth_icon;
     bool ui_status_box_quiet_time_icon;
+    PinPopupLarge ui_pin_popup_large;
 } ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= PERSIST_DATA_MAX_LENGTH, "ClaySettings exceeds persist limit");
@@ -78,6 +79,12 @@ static const SettingName s_left_bar_sources[] = {
     {"PhoneBattery", BAR_SOURCE_PHONE_BATTERY},
     {"StepGoal", BAR_SOURCE_STEPS},
     {"Seconds", BAR_SOURCE_SECONDS},
+    {NULL, 0},
+};
+
+static const SettingName s_pin_popup_large_names[] = {
+    {"Minutes", PIN_POPUP_LARGE_MINUTES},
+    {"Hours", PIN_POPUP_LARGE_HOURS},
     {NULL, 0},
 };
 
@@ -147,6 +154,11 @@ int settings_font(void)
         return 0;
     }
     return settings.ui_font;
+}
+
+PinPopupLarge settings_pin_popup_large(void)
+{
+    return settings.ui_pin_popup_large;
 }
 
 int settings_accent_color(void)
@@ -348,6 +360,7 @@ static void default_settings(void)
     settings.ui_status_box_source = BAR_SOURCE_WATCH_BATTERY;
     settings.ui_status_box_bluetooth_icon = true;
     settings.ui_status_box_quiet_time_icon = true;
+    settings.ui_pin_popup_large = PIN_POPUP_LARGE_MINUTES;
 }
 
 static void settings_save(void)
@@ -390,6 +403,8 @@ static void settings_update(DictionaryIterator *iter)
     assign_bool(iter, &MESSAGE_KEY_StatusBoxBluetoothIcon, &settings.ui_status_box_bluetooth_icon);
     assign_bool(iter, &MESSAGE_KEY_StatusBoxQuietTimeIcon, &settings.ui_status_box_quiet_time_icon);
     assign_bool(iter, &MESSAGE_KEY_HideSecondsOnQuietTime, &settings.model_hide_seconds_on_quiet_time);
+    assign_name(iter, &MESSAGE_KEY_PinPopupLarge, s_pin_popup_large_names,
+                &settings.ui_pin_popup_large, assign_enum);
     assign_bool(iter, &MESSAGE_KEY_HoursLeadingZero, &settings.model_hours_leading_zero_enabled);
     assign_bool(iter, &MESSAGE_KEY_MinutesLeadingZero, &settings.model_minutes_leading_zero_enabled);
     assign_bool(iter, &MESSAGE_KEY_SecondsLeadingZero, &settings.model_seconds_leading_zero_enabled);

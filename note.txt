@@ -2,11 +2,13 @@
 - [x] sfumature centrali
 - [x] complications
 tutte le lingue con gli accenti
-unobstructed
+- [x] unobstructed
 - [x] icone bt off e quiet time
 defaults (soprattutto per i secondi)
 status box (e se facessimo dei rettangolini direttamente senza sfondo?)
+migliorare icone bt e quiet time
 
 poi:
 flint
 min/max temperature
+opzione per spostare la data in cima

@@ -144,6 +144,16 @@ module.exports = [
       "size": "3"
     },
     {
+      "type": "select",
+      "messageKey": "PinPopupLarge",
+      "label": "Keep large during a pin",
+      "defaultValue": "Minutes",
+      "options": [
+        { "label": "Minutes", "value": "Minutes" },
+        { "label": "Hours", "value": "Hours" }
+      ]
+    },
+    {
       "type": "heading",
       "defaultValue": "Leading zeros",
       "size": "4"
