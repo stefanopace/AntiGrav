@@ -114,7 +114,12 @@ module.exports = [
         { "label": "Español", "value": "ES" },
         { "label": "Français", "value": "FR" },
         { "label": "Português", "value": "PT" },
+        { "label": "Deutsch", "value": "DE" },
         { "label": "Italiano", "value": "IT" },
+        { "label": "Nederlands", "value": "NL" },
+        { "label": "Svenska", "value": "SV" },
+        { "label": "Dansk", "value": "DA" },
+        { "label": "Norsk bokmål", "value": "NB" },
         { "label": "Bahasa Indonesia", "value": "ID" },
         { "label": "Tagalog", "value": "TL" }
       ]

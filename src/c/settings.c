@@ -95,7 +95,12 @@ static const SettingName s_language_names[] = {
     {"FR", FR},
     {"PT", PT},
     {"ID", ID},
+    {"DE", DE},
+    {"NL", NL},
+    {"SV", SV},
+    {"NB", NB},
     {"TL", TL},
+    {"DA", DA},
     {NULL, 0},
 };
 

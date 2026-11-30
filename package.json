@@ -156,7 +156,7 @@
           "type": "font",
           "name": "FONT_DAY_SQUARE_22",
           "file": "fonts/day_square_22.ttf",
-          "characterRegex": "[A-Z]"
+          "characterRegex": "[A-ZÅÖØ]"
         },
         {
           "type": "font",
@@ -240,7 +240,7 @@
           "type": "font",
           "name": "FONT_DAY_SOFT_22",
           "file": "fonts/day_soft_22.ttf",
-          "characterRegex": "[A-Z]"
+          "characterRegex": "[A-ZÅÖØ]"
         },
         {
           "type": "font",
@@ -324,7 +324,7 @@
           "type": "font",
           "name": "FONT_DAY_ROUND_22",
           "file": "fonts/day_round_22.ttf",
-          "characterRegex": "[A-Z]"
+          "characterRegex": "[A-ZÅÖØ]"
         },
         {
           "type": "font",
@@ -408,7 +408,7 @@
           "type": "font",
           "name": "FONT_DAY_DISC_22",
           "file": "fonts/day_disc_22.ttf",
-          "characterRegex": "[A-Z]"
+          "characterRegex": "[A-ZÅÖØ]"
         },
         {
           "type": "font",
@@ -492,7 +492,7 @@
           "type": "font",
           "name": "FONT_DAY_CIRCLE_22",
           "file": "fonts/day_circle_22.ttf",
-          "characterRegex": "[A-Z]"
+          "characterRegex": "[A-ZÅÖØ]"
         },
         {
           "type": "font",

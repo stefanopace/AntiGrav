@@ -14,7 +14,7 @@
         },
         {
             "name": "day_square",
-            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZÖØÅ"
         },
         {
             "name": "aux_soft",
@@ -30,7 +30,7 @@
         },
         {
             "name": "day_soft",
-            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZÖØÅ"
         },
         {
             "name": "aux_round",
@@ -46,7 +46,7 @@
         },
         {
             "name": "day_round",
-            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZÖØÅ"
         },
         {
             "name": "aux_disc",
@@ -62,7 +62,7 @@
         },
         {
             "name": "day_disc",
-            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZÖØÅ"
         },
         {
             "name": "aux_circle",
@@ -78,7 +78,7 @@
         },
         {
             "name": "day_circle",
-            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            "order": "ABCDEFGHIJKLMNOPQRSTUVWXYZÖØÅ"
         }
     ]
 }
