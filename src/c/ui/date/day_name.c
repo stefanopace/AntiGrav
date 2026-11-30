@@ -14,7 +14,7 @@ static char s_letter_text[DAY_LETTER_COUNT][2];
 static GFont s_font;
 static int s_date_subscription = -1;
 
-static TextLayer *create_letter_layer(Layer *parent, GRect frame);
+static TextLayer *create_letter_layer(Layer *parent, GRect frame, int index);
 static GRect letter_frame(int index);
 static const char *day_abbr(SettingsLanguage language, int wday);
 static void apply_day(const DateState *state);
@@ -26,7 +26,7 @@ void day_name_init(Layer *parent)
     for (int index = 0; index < DAY_LETTER_COUNT; index++)
     {
         s_letter_text[index][0] = '\0';
-        s_letter_layers[index] = create_letter_layer(parent, letter_frame(index));
+        s_letter_layers[index] = create_letter_layer(parent, letter_frame(index), index);
     }
 
     s_date_subscription = ag_date_subscribe(apply_day);
@@ -47,11 +47,11 @@ void day_name_deinit(void)
     s_font = NULL;
 }
 
-static TextLayer *create_letter_layer(Layer *parent, GRect frame)
+static TextLayer *create_letter_layer(Layer *parent, GRect frame, int index)
 {
     TextLayer *layer = text_layer_create(frame);
     text_layer_set_background_color(layer, GColorClear);
-    text_layer_set_text_color(layer, colors_get(COLOR_DAY_NAME));
+    text_layer_set_text_color(layer, colors_day_letter(index));
     text_layer_set_text_alignment(layer, GTextAlignmentLeft);
     text_layer_set_overflow_mode(layer, GTextOverflowModeFill);
     text_layer_set_font(layer, s_font);

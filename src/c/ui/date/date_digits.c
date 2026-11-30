@@ -70,8 +70,9 @@ static GColor digit_color(int slot)
     switch (slot)
     {
     case DATE_MONTH_DEC:
+        return colors_month_digit(0);
     case DATE_MONTH_UNI:
-        return colors_get(COLOR_MONTH);
+        return colors_month_digit(1);
     default:
         return colors_get(COLOR_DAY_DIGITS);
     }

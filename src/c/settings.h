@@ -32,6 +32,7 @@ bool ag_settings_seconds_reveal_on_flick_enabled();
 bool settings_right_wrist_enabled();
 int settings_font(void);
 int settings_accent_color(void);
+int settings_accent_end_color(void);
 bool settings_invert_colors_enabled(void);
 bool settings_advanced_colors_enabled(void);
 int settings_color_override(int slot);

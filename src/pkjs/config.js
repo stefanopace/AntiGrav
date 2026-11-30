@@ -84,6 +84,14 @@ module.exports = [
       "defaultValue": "FFFFFF"
     },
     {
+      "type": "color",
+      "sunlight": false,
+      "messageKey": "ColorAccentEnd",
+      "label": "Accent end",
+      "description": "ⓘ The column fades from Accent color to this color.",
+      "defaultValue": "FFFFFF"
+    },
+    {
       "type": "toggle",
       "messageKey": "InvertColors",
       "label": "Invert colors",

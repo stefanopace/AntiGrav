@@ -20,3 +20,5 @@ typedef enum
 void colors_init(Window *window);
 GColor colors_get(ColorId id);
 GColor colors_clock_digit(int slot);
+GColor colors_day_letter(int index);
+GColor colors_month_digit(int index);

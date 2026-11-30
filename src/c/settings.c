@@ -31,6 +31,7 @@ typedef struct ClaySettings
     bool ui_right_wrist;
     int ui_font;
     int ui_accent_color;
+    int ui_accent_end_color;
     bool ui_invert_colors;
     bool ui_advanced_colors;
     int ui_color[COLOR_COUNT];
@@ -151,6 +152,11 @@ int settings_font(void)
 int settings_accent_color(void)
 {
     return settings.ui_accent_color;
+}
+
+int settings_accent_end_color(void)
+{
+    return settings.ui_accent_end_color;
 }
 
 bool settings_invert_colors_enabled(void)
@@ -329,6 +335,7 @@ static void default_settings(void)
     settings.ui_right_wrist = false;
     settings.ui_font = 2;
     settings.ui_accent_color = 0xFFFFFF;
+    settings.ui_accent_end_color = 0xFFFFFF;
     settings.ui_invert_colors = false;
     settings.ui_advanced_colors = false;
     for (int slot = 0; slot < COLOR_COUNT; slot++)
@@ -364,6 +371,7 @@ static void settings_update(DictionaryIterator *iter)
     assign_bool(iter, &MESSAGE_KEY_RightWrist, &settings.ui_right_wrist);
     assign_font(iter);
     assign_color(iter, &MESSAGE_KEY_ColorAccent, &settings.ui_accent_color);
+    assign_color(iter, &MESSAGE_KEY_ColorAccentEnd, &settings.ui_accent_end_color);
     assign_bool(iter, &MESSAGE_KEY_InvertColors, &settings.ui_invert_colors);
     assign_bool(iter, &MESSAGE_KEY_AdvancedColors, &settings.ui_advanced_colors);
     assign_color(iter, &MESSAGE_KEY_ColorBackground, &settings.ui_color[COLOR_BACKGROUND]);
