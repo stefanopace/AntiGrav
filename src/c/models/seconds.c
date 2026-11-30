@@ -30,6 +30,7 @@ static void deactivate_on_quiet_time(const QuietTimeState *state);
 static void reveal_seconds(const FlickState *state);
 static void hide_seconds(const FlickState *state);
 static bool seconds_blocked();
+static void sync_flick_subscriptions(void);
 static void apply_visibility(bool active, int timeout);
 static void apply_startup_visibility();
 static bool chain_used(const FlickState *state);
@@ -57,15 +58,6 @@ static void seconds_init(int tag)
     if (ag_settings_seconds_disable_on_quiet_time())
     {
         s_quiet_time_subscription = ag_quiet_time_subscribe(deactivate_on_quiet_time);
-    }
-    int hide_count = ag_settings_get_hide_seconds_tap_count();
-    if (!(ag_settings_seconds_infinite() && hide_count == 0 && ag_settings_seconds_start_active()))
-    {
-        s_reveal_flick_subscription = ag_flick_subscribe(reveal_seconds, ag_settings_get_show_seconds_tap_count());
-    }
-    if (hide_count != 0)
-    {
-        s_hide_flick_subscription = ag_flick_subscribe(hide_seconds, hide_count);
     }
     apply_startup_visibility();
 }
@@ -149,6 +141,27 @@ static bool seconds_blocked()
     return ag_settings_seconds_disable_on_quiet_time() && s_quiet_time_active;
 }
 
+static void sync_flick_subscriptions(void)
+{
+    if (seconds_blocked())
+    {
+        s_reveal_flick_subscription = ag_flick_unsubscribe(s_reveal_flick_subscription);
+        s_hide_flick_subscription = ag_flick_unsubscribe(s_hide_flick_subscription);
+        return;
+    }
+
+    int hide_count = ag_settings_get_hide_seconds_tap_count();
+    bool reveal_needed = !(ag_settings_seconds_infinite() && hide_count == 0 && ag_settings_seconds_start_active());
+    if (reveal_needed && s_reveal_flick_subscription < 0)
+    {
+        s_reveal_flick_subscription = ag_flick_subscribe(reveal_seconds, ag_settings_get_show_seconds_tap_count());
+    }
+    if (hide_count != 0 && s_hide_flick_subscription < 0)
+    {
+        s_hide_flick_subscription = ag_flick_subscribe(hide_seconds, hide_count);
+    }
+}
+
 static void apply_visibility(bool active, int timeout)
 {
     if (seconds_blocked() || !active)
@@ -187,6 +200,7 @@ static void apply_visibility(bool active, int timeout)
 
 static void apply_startup_visibility()
 {
+    sync_flick_subscriptions();
     apply_visibility(ag_settings_seconds_start_active(), ag_settings_get_seconds_show_on_tap_duration());
 }
 
