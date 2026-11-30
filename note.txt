@@ -1,12 +1,15 @@
 - [x] altri font
 - [x] sfumature centrali
 - [x] complications
-tutte le lingue con gli accenti
+- [x] tutte le lingue con gli accenti
 - [x] unobstructed
 - [x] icone bt off e quiet time
-defaults (soprattutto per i secondi)
-status box (e se facessimo dei rettangolini direttamente senza sfondo?)
-migliorare icone bt e quiet time
+- [x] defaults (soprattutto per i secondi)
+- [x] status box (e se facessimo dei rettangolini direttamente senza sfondo?)
+- [x] migliorare icone bt e quiet time
+- [x] migliorare i settings
+generare screenshot, icone e tutto
+scrivere descrizione
 
 poi:
 flint

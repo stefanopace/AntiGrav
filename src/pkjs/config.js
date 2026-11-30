@@ -42,25 +42,13 @@ module.exports = [
     "options": [
       { "label": "Style", "value": "style" },
       { "label": "Date & Time", "value": "time-date" },
-      { "label": "Complications", "value": "complications" },
+      { "label": "Gauges", "value": "complications" },
       { "label": "Behaviors", "value": "behaviours" },
       { "label": "Colors", "value": "colors" }
     ]
   },
 
   groupedSection("style", [
-    {
-      "type": "heading",
-      "defaultValue": "Wrist",
-      "size": "3"
-    },
-    {
-      "type": "toggle",
-      "messageKey": "RightWrist",
-      "label": "Right wrist",
-      "description": "ⓘ Uses the mirrored layout.",
-      "defaultValue": false
-    },
     {
       "type": "heading",
       "defaultValue": "Font",
@@ -70,7 +58,9 @@ module.exports = [
       "type": "font-slider",
       "messageKey": "Font",
       "defaultValue": 2
-    },
+    }
+  ]),
+  groupedSection("style", [
     {
       "type": "heading",
       "defaultValue": "Colors",
@@ -80,22 +70,45 @@ module.exports = [
       "type": "color",
       "sunlight": false,
       "messageKey": "ColorAccent",
-      "label": "Accent color",
-      "defaultValue": "FFFFFF"
+      "label": "Gradient start",
+      "defaultValue": "FFFF00"
     },
     {
       "type": "color",
       "sunlight": false,
       "messageKey": "ColorAccentEnd",
-      "label": "Accent end",
-      "description": "ⓘ The column fades from Accent color to this color.",
-      "defaultValue": "FFFFFF"
+      "label": "Gradient end",
+      "defaultValue": "00FFFF"
     },
     {
       "type": "toggle",
       "messageKey": "InvertColors",
-      "label": "Invert colors",
+      "label": "Invert black and white",
       "defaultValue": false
+    }
+  ]),
+  groupedSection("style", [
+    {
+      "type": "heading",
+      "defaultValue": "Layout",
+      "size": "3"
+    },
+    {
+      "type": "toggle",
+      "messageKey": "RightWrist",
+      "label": "Mirror",
+      "description": "ⓘ Useful if you wear the watch on the right wrist.",
+      "defaultValue": false
+    },
+    {
+      "type": "select",
+      "messageKey": "PinPopupLarge",
+      "label": "Keep large during a pin",
+      "defaultValue": "Minutes",
+      "options": [
+        { "label": "Minutes", "value": "Minutes" },
+        { "label": "Hours", "value": "Hours" }
+      ]
     }
   ]),
   groupedSection("time-date", [
@@ -149,16 +162,6 @@ module.exports = [
       "size": "3"
     },
     {
-      "type": "select",
-      "messageKey": "PinPopupLarge",
-      "label": "Keep large during a pin",
-      "defaultValue": "Minutes",
-      "options": [
-        { "label": "Minutes", "value": "Minutes" },
-        { "label": "Hours", "value": "Hours" }
-      ]
-    },
-    {
       "type": "heading",
       "defaultValue": "Leading zeros",
       "size": "4"
@@ -185,14 +188,9 @@ module.exports = [
 
   groupedSection("complications", [
     {
-      "type": "heading",
-      "defaultValue": "Left bar",
-      "size": "3"
-    },
-    {
       "type": "select",
       "messageKey": "LeftBarSource",
-      "label": "Source",
+      "label": "Left bar",
       "defaultValue": "WatchBattery",
       "options": [
         { "label": "Watch battery", "value": "WatchBattery" },
@@ -200,17 +198,12 @@ module.exports = [
         { "label": "Step goal", "value": "StepGoal" },
         { "label": "Seconds", "value": "Seconds" }
       ]
-    },
-    {
-      "type": "heading",
-      "defaultValue": "Right bar",
-      "size": "3"
     },
     {
       "type": "select",
       "messageKey": "RightBarSource",
-      "label": "Source",
-      "defaultValue": "WatchBattery",
+      "label": "Right bar",
+      "defaultValue": "PhoneBattery",
       "options": [
         { "label": "Watch battery", "value": "WatchBattery" },
         { "label": "Phone battery", "value": "PhoneBattery" },
@@ -219,15 +212,11 @@ module.exports = [
       ]
     },
     {
-      "type": "heading",
-      "defaultValue": "Status box",
-      "size": "3"
-    },
-    {
       "type": "select",
       "messageKey": "StatusBoxSource",
-      "label": "Source",
-      "defaultValue": "WatchBattery",
+      "label": "Status box",
+      "description": "ⓘ Replaced by the Bluetooth or Quiet Time icon when shown.",
+      "defaultValue": "Seconds",
       "options": [
         { "label": "Watch battery", "value": "WatchBattery" },
         { "label": "Phone battery", "value": "PhoneBattery" },
@@ -259,7 +248,7 @@ module.exports = [
       "type": "select",
       "messageKey": "ShowSecondsOnTapCount",
       "label": "Reveal on:",
-      "defaultValue": "1",
+      "defaultValue": "2",
       "options": flick_count_options
     },
     {
@@ -273,7 +262,7 @@ module.exports = [
       "type": "select",
       "messageKey": "ShowOnTapDuration",
       "label": "Reveal duration",
-      "defaultValue": "10",
+      "defaultValue": "Infinite",
       "options": [
         { "label": "Infinite", "value": "Infinite" },
         { "label": "5 seconds", "value": "5" },
@@ -287,21 +276,21 @@ module.exports = [
       "type": "toggle",
       "messageKey": "SecondsStartActive",
       "label": "Starts revealed",
-      "defaultValue": false
+      "defaultValue": true
     },
     {
       "type": "toggle",
       "messageKey": "HideSecondsOnLowBattery",
       "label": "Disable seconds on low battery",
       "description": "ⓘ Also prevents flick activation",
-      "defaultValue": false
+      "defaultValue": true
     },
     {
       "type": "toggle",
       "messageKey": "HideSecondsOnQuietTime",
       "label": "Disable seconds during Quiet Time",
       "description": "ⓘ Also prevents flick activation",
-      "defaultValue": false
+      "defaultValue": true
     }
   ]),
   groupedSection("behaviours", [
@@ -319,20 +308,6 @@ module.exports = [
       "type": "slider",
       "messageKey": "LowBatteryThreshold",
       "defaultValue": 20,
-      "label": "Low battery threshold (%)",
-      "min": 0,
-      "max": 100,
-      "step": 5
-    },
-    {
-      "type": "heading",
-      "defaultValue": "Phone",
-      "size": "4"
-    },
-    {
-      "type": "slider",
-      "messageKey": "PhoneLowBatteryThreshold",
-      "defaultValue": 30,
       "label": "Low battery threshold (%)",
       "min": 0,
       "max": 100,
